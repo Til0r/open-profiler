@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-10">
+  <dl class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+    @for (figure of figures(); track figure.label) {
+      <div class="flex flex-col-reverse justify-end gap-1">
+        <dt class="text-sm text-muted">{{ figure.label }}</dt>
+        <dd class="text-3xl font-medium tracking-tight tabular-nums md:text-4xl">
+          {{ figure.value }}
+        </dd>
+      </div>
+    }
+  </dl>
+
+  <div class="flex flex-col gap-4">
+    <!-- The top padding is room for the tooltip above the first row; the negative margin cancels it out. -->
+    <!-- The side padding keeps an enlarged edge cell from being clipped by the scroll container. -->
+    <div class="-mx-3 -mt-12 overflow-x-auto px-3 pt-12 pb-3">
+      <div
+        role="img"
+        class="relative grid min-w-[40rem] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]"
+        [attr.aria-label]="summary()"
+        (pointerover)="showTooltip($event)"
+        (pointerleave)="hideTooltip()"
+      >
+        @for (cell of cells(); track $index) {
+          @if (cell) {
+            <span
+              class="relative aspect-square rounded-[2px] transition-transform duration-150 hover:z-10 hover:scale-150 motion-reduce:transition-none motion-reduce:hover:transform-none"
+              [class]="cell.classes"
+              [attr.data-label]="cell.label"
+            ></span>
+          } @else {
+            <span class="aspect-square"></span>
+          }
+        }
+
+        @if (tooltip(); as tip) {
+          <span
+            class="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-md bg-ink px-2.5 py-1.5 text-xs whitespace-nowrap text-paper shadow-md"
+            [style.left.px]="tip.x"
+            [style.top.px]="tip.y - 8"
+            >{{ tip.label }}</span
+          >
+        }
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 text-xs text-muted">
+      <a [href]="profileUrl()" target="_blank" rel="noopener" class="ed-link">
+        github.com/{{ stats().username }}
+      </a>
+      <span class="flex items-center gap-1.5" aria-hidden="true">
+        Less
+        @for (level of levelClasses; track $index) {
+          <span class="size-3 rounded-[2px]" [class]="level"></span>
+        }
+        More
+      </span>
+    </div>
+  </div>
+
+  @if (stats().languages.length) {
+    <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
+      @for (language of stats().languages; track language.name) {
+        <li>
+          {{ language.name }}
+          <span class="tabular-nums">{{ language.share }}%</span>
+        </li>
+      }
+    </ul>
+  }
+</div>
