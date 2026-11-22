@@ -3,28 +3,166 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Antonio Santangelo</title>
+  <title>Antonio Santangelo | Software Engineer, Infofusion AI</title>
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    // Applies the stored dark theme before first paint, so the prerendered page does not flash light.
+    try {
+      var theme = localStorage.getItem('theme');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="canonical" href="https://antoniosantangelo.it/" />
+  <link rel="alternate" hreflang="en" href="https://antoniosantangelo.it/" />
+  <link rel="alternate" hreflang="x-default" href="https://antoniosantangelo.it/" />
 
-  <meta name="description"
-    content="Hi, I'm Antonio, a Senior Front-End Software Developer with 5+ years of experience. I'm passionate about crafting powerful web applications for exceptional user experiences. My expertise lies in Angular development and a solid understanding of modern web technologies." />
+  <meta name="description" content="Antonio Santangelo is a Software Engineer and Co-Founder of Infofusion AI, focused on Angular, AI agents and workflow automation." />
+  <meta name="author" content="Antonio Santangelo" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 
   <meta property="og:url" content="https://antoniosantangelo.it/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Antonio Santangelo" />
-  <meta property="og:description"
-    content="Hi, I'm Antonio, a Senior Front-End Software Developer with 5+ years of experience. I'm passionate about crafting powerful web applications for exceptional user experiences. My expertise lies in Angular development and a solid understanding of modern web technologies." />
-  <meta property="og:image" content="/assets/open-profiler.png" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Antonio Santangelo | Software Engineer, Infofusion AI" />
+  <meta property="og:description" content="Antonio Santangelo is a Software Engineer and Co-Founder of Infofusion AI, focused on Angular, AI agents and workflow automation." />
+  <meta property="og:image" content="https://antoniosantangelo.it/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antonio Santangelo, Software Engineer and Co-Founder of Infofusion AI" />
+  <meta property="og:site_name" content="Antonio Santangelo" />
+  <meta property="profile:first_name" content="Antonio" />
+  <meta property="profile:last_name" content="Santangelo" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="domain" />
+  <meta property="twitter:domain" content="antoniosantangelo.it" />
   <meta property="twitter:url" content="https://antoniosantangelo.it/" />
-  <meta name="twitter:title" content="Antonio Santangelo" />
-  <meta name="twitter:description"
-    content="Hi, I'm Antonio, a Senior Front-End Software Developer with 5+ years of experience. I'm passionate about crafting powerful web applications for exceptional user experiences. My expertise lies in Angular development and a solid understanding of modern web technologies." />
-  <meta name="twitter:image" content="/assets/open-profiler.png" />
+  <meta name="twitter:title" content="Antonio Santangelo | Software Engineer, Infofusion AI" />
+  <meta name="twitter:description" content="Antonio Santangelo is a Software Engineer and Co-Founder of Infofusion AI, focused on Angular, AI agents and workflow automation." />
+  <meta name="twitter:image" content="https://antoniosantangelo.it/assets/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://antoniosantangelo.it/#profilepage",
+      "url": "https://antoniosantangelo.it/",
+      "name": "Antonio Santangelo | Software Engineer, Infofusion AI",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://antoniosantangelo.it/#website" },
+      "mainEntity": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://antoniosantangelo.it/#website",
+      "url": "https://antoniosantangelo.it/",
+      "name": "Antonio Santangelo",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://antoniosantangelo.it/#person",
+      "name": "Antonio Santangelo",
+      "url": "https://antoniosantangelo.it/",
+      "image": "https://antoniosantangelo.it/assets/avatar.webp",
+      "jobTitle": "Software Engineer and Co-Founder",
+      "description": "Software Engineer and Co-Founder of Infofusion AI. Builds web applications with Angular and TypeScript, and AI-powered products.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milan",
+        "addressCountry": "IT"
+      },
+      "worksFor": { "@id": "https://www.infofusionai.com/#organization" },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Istituto Tecnico Fondazione Villaggio dei Ragazzi"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/antoniosantangelo",
+        "https://github.com/Til0r",
+        "https://gitlab.com/antonio.santangelo",
+        "https://medium.com/@sntangelo"
+      ],
+      "knowsAbout": [
+        "Angular",
+        "TypeScript",
+        "Software Engineering",
+        "AI Agents",
+        "Workflow Automation",
+        "Ionic",
+        "Node.js",
+        "Python"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.infofusionai.com/#organization",
+      "name": "Infofusion AI",
+      "url": "https://www.infofusionai.com/",
+      "description": "Multi-tenant SaaS platform where specialized AI agents run document-heavy workflows in regulated industries.",
+      "founder": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Bizcardo",
+      "url": "https://bizcardo.it/",
+      "description": "Create and share digital business cards instantly, instead of printing paper ones.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "System Versions",
+      "url": "https://marketplace.visualstudio.com/items?itemName=til0r.syv",
+      "description": "A VS Code extension that shows versions of key dev tools in the sidebar, so you can check your setup instantly without using the terminal.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Version Wizard",
+      "url": "https://marketplace.visualstudio.com/items?itemName=til0r.version-wizard",
+      "description": "A VS Code extension that tags and builds new versions of a frontend project from the editor.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Twitch Points Collector",
+      "url": "https://chromewebstore.google.com/detail/twitch-points-auto-collec/cackkknkjnchcemedibohdnlejfgdben",
+      "description": "A Chrome extension that collects Twitch channel points for you, with no clicks required.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Open Profiler",
+      "url": "https://github.com/Til0r/open-profiler",
+      "description": "An open source Angular portfolio template. You configure it through a JSON file, with no code changes.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Pronto Soccorso Italia",
+      "url": "https://www.prontosoccorsoitalia.it/",
+      "description": "An app that shows the live status of emergency rooms across Italy, with data collected from over 450 hospital websites.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OpenStream",
+      "url": "https://www.openstreamnft.com/",
+      "description": "An NFT trading platform with market analytics, built as a PWA with Angular.",
+      "author": { "@id": "https://antoniosantangelo.it/#person" }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>

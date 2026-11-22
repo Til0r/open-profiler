@@ -1,0 +1,33 @@
+# Antonio Santangelo
+
+> Software Engineer and Co-Founder of Infofusion AI, based in Milan. Builds web applications with Angular and TypeScript, and AI-powered products.
+
+Personal site: https://antoniosantangelo.it/
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/antoniosantangelo)
+- [GitHub](https://github.com/Til0r)
+- [GitLab](https://gitlab.com/antonio.santangelo)
+- [Medium](https://medium.com/@sntangelo)
+
+## Work
+
+- [Infofusion AI](https://www.infofusionai.com/): multi-tenant SaaS platform where specialized AI agents run document-heavy workflows in regulated industries. Co-founder and frontend engineer since July 2025.
+
+## Experience
+
+- Infofusion AI, Co-founder and Frontend Engineer, Milan (July 2025 to present).
+- Aruba.it, Senior Frontend Developer, Milan (June 2024 to March 2026): Fatturazione Elettronica platform, architecture, technical lead.
+- Gruppo Distribuzione, Senior Full Stack Developer (July 2021 to May 2024): Angular architecture, Module Federation across 15 apps, customer-care chatbot, green pass app with over 1 million scans.
+- Sync Lab, Software Developer, Rome (December 2018 to July 2021), with consulting work for Engineering (Ministero della Giustizia), Aktive Reply (BNL, PRADA) and REV.
+
+## Projects
+
+- [Bizcardo](https://bizcardo.it/): digital business cards.
+- [System Versions](https://marketplace.visualstudio.com/items?itemName=til0r.syv): VS Code extension that shows versions of key dev tools in the sidebar.
+- [Version Wizard](https://marketplace.visualstudio.com/items?itemName=til0r.version-wizard): VS Code extension that tags and builds new versions of a frontend project.
+- [Twitch Points Collector](https://chromewebstore.google.com/detail/twitch-points-auto-collec/cackkknkjnchcemedibohdnlejfgdben): Chrome extension that collects Twitch channel points.
+- [Open Profiler](https://github.com/Til0r/open-profiler): open source Angular portfolio template configured through JSON.
+- [Pronto Soccorso Italia](https://www.prontosoccorsoitalia.it/): app with the live status of emergency rooms across Italy, fed by a scraper over 450+ hospital websites.
+- [OpenStream](https://www.openstreamnft.com/): NFT trading platform with market analytics, built as a PWA with Angular.
