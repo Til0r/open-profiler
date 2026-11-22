@@ -1,0 +1,42 @@
+<article class="group relative flex flex-col gap-4">
+  @if (project().heroLink; as heroLink) {
+    <!-- Every cover gets the same frame. The image is shown whole (`object-contain`) on a light neutral tint. -->
+    <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-muted/10">
+      <img
+        class="size-full object-contain"
+        imageErrorHandler
+        [width]="project().heroWidth ?? 800"
+        [height]="project().heroHeight ?? 500"
+        [ngSrc]="heroLink"
+        [alt]="project().name"
+      />
+    </div>
+  }
+
+  <div class="flex min-w-0 flex-col gap-1">
+    <h3 class="font-medium">
+      @if (project().redirect; as redirect) {
+        <!-- The pseudo-element stretches the link over the whole card, so the card is one click target. -->
+        <a
+          [href]="redirect"
+          target="_blank"
+          rel="noopener"
+          class="underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
+          >{{ project().name }}</a
+        >
+      } @else {
+        {{ project().name }}
+      }
+    </h3>
+
+    <p class="hyphens-auto text-justify text-base leading-relaxed text-muted">{{ project().description }}</p>
+
+    @if (stackLabel(); as stack) {
+      <p class="text-xs text-muted">Built with {{ stack }}</p>
+    }
+
+    @if (project().socials; as socials) {
+      <open-profiler-socials class="relative z-10 mt-2" [socials]="socials" [plain]="true" />
+    }
+  </div>
+</article>

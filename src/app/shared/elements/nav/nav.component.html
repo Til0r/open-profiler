@@ -1,0 +1,29 @@
+<nav aria-label="Sections">
+  <div class="ed-container flex items-center justify-between gap-3 py-4 md:py-5">
+    <!-- On very narrow screens the list scrolls instead of pushing the theme switch out of view. -->
+    <ul class="flex min-w-0 gap-1 overflow-x-auto sm:gap-1.5 md:gap-2 md:overflow-visible [scrollbar-width:none]">
+      @for (item of items(); track item.id) {
+        <li class="group relative">
+          <a
+            [href]="'#' + item.id"
+            class="flex size-8 items-center justify-center rounded-full text-base transition-all duration-200 sm:size-9 sm:text-lg md:size-10 motion-reduce:transition-none"
+            [class]="
+              activeId() === item.id ? 'bg-primary/15 text-accent' : 'bg-muted/10 text-ink hover:bg-primary/20'
+            "
+            [attr.aria-label]="item.label"
+            [attr.aria-current]="activeId() === item.id ? 'location' : null"
+          >
+            <open-profiler-icon [name]="item.icon" />
+          </a>
+          <!-- Label on hover or keyboard focus; the icon alone is not enough to tell the sections apart. -->
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs whitespace-nowrap text-paper opacity-0 transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none"
+            >{{ item.label }}</span
+          >
+        </li>
+      }
+    </ul>
+    <ng-content />
+  </div>
+</nav>

@@ -1,24 +1,38 @@
 @if (listMapped(); as list) {
   @if (list.length) {
-    <div class="flex flex-wrap gap-4">
-      @for (badge of list; track badge.label) {
-        <div
-          class="inline-flex items-center gap-2 justify-center rounded-2xl py-1 px-3 w-fit font-semibold cursor-default shadow-sm dark:bg-dark-card bg-light-card"
-        >
-          @if (badge.link) {
-            <img
-              [width]="20"
-              [height]="20"
-              imageErrorHandler
-              [alt]="badge.label"
-              [ngSrc]="badge.link"
-            />
-          }
-          <div class="dark:text-gray-100 text-gray-700 capitalize">
+    @if (plain()) {
+      <ul class="flex flex-wrap gap-y-1">
+        @for (badge of list; track badge.label) {
+          <li class="after:mx-2 after:text-accent after:content-['·'] last:after:content-none">
             {{ badge.label }}
-          </div>
-        </div>
-      }
-    </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <!-- Fixed-size tiles spread over the full width: the first and last column touch the content edges. -->
+      <ul class="grid grid-cols-[repeat(auto-fill,4rem)] justify-between gap-x-3 gap-y-3">
+        @for (tile of tiles(); track tile.label) {
+          <li class="group relative">
+            <span
+              class="flex size-16 items-center justify-center rounded-2xl bg-muted/10 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-primary/15 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+            >
+              <!-- A CSS mask draws the logo in a single color that follows the theme. -->
+              <span
+                aria-hidden="true"
+                class="size-7 bg-muted mask-contain mask-center mask-no-repeat transition-colors duration-200 group-hover:bg-accent motion-reduce:transition-none"
+                [style.mask-image]="tile.mask"
+                [style.-webkit-mask-image]="tile.mask"
+              ></span>
+            </span>
+            <span class="sr-only">{{ tile.label }}</span>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs whitespace-nowrap text-paper opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none"
+              >{{ tile.label }}</span
+            >
+          </li>
+        }
+      </ul>
+    }
   }
 }

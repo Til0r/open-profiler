@@ -1,38 +1,117 @@
-import { JsonPipe, KeyValuePipe, NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser, JsonPipe, NgOptimizedImage } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 import { openProfilerConfig } from '@open-profiler/config/open-profiler.config';
+import { githubStatsData } from '@open-profiler/config/github-stats.config';
+import { ISection, SectionConstant } from '@open-profiler/constants/section.constant';
 import { ThemeConstant } from '@open-profiler/constants/theme.constant';
 import { ImageErrorHandlerDirective } from '@open-profiler/directives/image-error-handler.directive';
 import { BadgesComponent } from '@open-profiler/elements/badges/badges.component';
+import { ContactComponent } from '@open-profiler/elements/contact/contact.component';
 import { ExperienceComponent } from '@open-profiler/elements/experience/experience.component';
+import { GithubStatsComponent } from '@open-profiler/elements/github-stats/github-stats.component';
+import { NavComponent } from '@open-profiler/elements/nav/nav.component';
+import { ProjectCardComponent } from '@open-profiler/elements/project-card/project-card.component';
+import { SectionTitleComponent } from '@open-profiler/elements/section-title/section-title.component';
 import { SocialsComponent } from '@open-profiler/elements/socials/socials.component';
+import { BadgeModel } from '@open-profiler/models/badge.model';
 import { ExperienceModel } from '@open-profiler/models/experience.model';
+import { IGithubStats } from '@open-profiler/models/github-stats.model';
+import { INavItem } from '@open-profiler/models/nav-item.model';
 import { OpenProfilerModel } from '@open-profiler/models/open-profiler.model';
 
 @Component({
   standalone: true,
   selector: 'open-profiler-root',
-  styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     JsonPipe,
-    KeyValuePipe,
     NgOptimizedImage,
-    BadgesComponent,
-    ExperienceComponent,
-    SocialsComponent,
     ImageErrorHandlerDirective,
+    BadgesComponent,
+    ContactComponent,
+    ExperienceComponent,
+    GithubStatsComponent,
+    NavComponent,
+    ProjectCardComponent,
+    SectionTitleComponent,
+    SocialsComponent,
   ],
 })
 export class AppComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
+  /** `false` while prerendering: `localStorage` and `matchMedia` exist only in the browser. */
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  protected readonly sections = SectionConstant;
+
   readonly isDarkMode = signal(false);
-  readonly colorBadges = signal('3EA44F');
   readonly currentYear = new Date().getFullYear();
   readonly openProfilerConfig = signal<Partial<OpenProfilerModel>>(openProfilerConfig);
 
+  /** GitHub numbers, only when the config asks for them and they belong to the configured user. */
+  protected readonly githubStats = computed<IGithubStats | null>(() => {
+    const username = this.openProfilerConfig().github?.username;
+    return username && githubStatsData.username === username ? githubStatsData : null;
+  });
+
+  /** Menu entries for the sections the config actually fills in. */
+  protected readonly navItems = computed<INavItem[]>(() => {
+    const config = this.openProfilerConfig();
+    const sections: ReadonlyArray<[boolean, ISection]> = [
+      [!!config.about, SectionConstant.ABOUT],
+      [!!config.education?.length, SectionConstant.EDUCATION],
+      [Object.keys(config.badges ?? {}).length > 0, SectionConstant.SKILLS],
+      [!!config.experiences?.length, SectionConstant.EXPERIENCE],
+      [!!config.projects?.length, SectionConstant.PROJECTS],
+      [!!this.githubStats(), SectionConstant.ACTIVITY],
+      [!!config.contact, SectionConstant.CONTACT],
+    ];
+
+    return sections
+      .filter(([visible]) => visible)
+      .map(([, { id, label, icon }]) => ({ id, label, icon }));
+  });
+
+  /** The hero headline split around the phrase to highlight; `mark` is empty when nothing matches. */
+  protected readonly headlineParts = computed(() => {
+    const { headline, headlineHighlight } = this.openProfilerConfig().banner ?? {};
+    if (!headline) return null;
+
+    const highlight = headlineHighlight ?? '';
+    const at = highlight ? headline.indexOf(highlight) : -1;
+    if (at < 0) return { before: headline, mark: '', after: '' };
+
+    return {
+      before: headline.slice(0, at),
+      mark: highlight,
+      after: headline.slice(at + highlight.length),
+    };
+  });
+
+  /** Every skill from every group as one flat list, in config order and without duplicates. */
+  protected readonly skills = computed<BadgeModel[]>(() => [
+    ...new Map(
+      Object.values(this.openProfilerConfig().badges ?? {})
+        .flat()
+        .map((badge) => [badge.label, badge] as const),
+    ).values(),
+  ]);
+
   ngOnInit(): void {
     this.initColorScheme();
+
+    if (openProfilerConfig.animations === false) {
+      this.document.documentElement.classList.add(ThemeConstant.NO_MOTION);
+    }
 
     this.openProfilerConfig.update((config) => ({
       ...config,
@@ -43,20 +122,12 @@ export class AppComponent implements OnInit {
     const primary = openProfilerConfig.color?.primary || '#1ca955';
 
     this.setCssVariable('--primary', primary);
-    this.setCssVariable('--border-color', `${primary}10`);
 
     const light = this.openProfilerConfig().color?.light;
-    this.setCssVariable('--light', light?.background || '#f4f4f5');
-    this.setCssVariable('--light-card', light?.card || '#f9fafb');
-    this.setCssVariable('--light-second-level', light?.backgroundSecondLevel || '#f4f4f5');
+    this.setCssVariable('--light', light?.background || '#ffffff');
 
     const dark = this.openProfilerConfig().color?.dark;
-    this.setCssVariable('--dark', dark?.background || '#12110a');
-    this.setCssVariable('--dark-card', dark?.card || '#202020');
-    this.setCssVariable('--dark-second-level', dark?.backgroundSecondLevel || '#262626');
-
-    const colorBadges = openProfilerConfig.color?.badges;
-    if (colorBadges) this.colorBadges.set(colorBadges.replace('#', ''));
+    this.setCssVariable('--dark', dark?.background || '#0a0a0b');
   }
 
   private readonly mapExperienceByDateStart = (experiences: ExperienceModel[]): ExperienceModel[] =>
@@ -64,10 +135,16 @@ export class AppComponent implements OnInit {
       (a, b) => new Date(b.date.start).getTime() - new Date(a.date.start).getTime(),
     );
 
+  /**
+   * Restores the stored theme; the page opens in light mode until the visitor picks dark. Skipped
+   * during prerender, where the page renders in light mode and the inline script in `index.html`
+   * applies the stored dark class before first paint.
+   */
   private initColorScheme(): void {
+    if (!this.isBrowser) return;
+
     const stored = localStorage.getItem(ThemeConstant.THEME);
-    const prefersDark = globalThis.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = stored || (prefersDark ? ThemeConstant.DARK : ThemeConstant.LIGHT);
+    const theme = stored || ThemeConstant.LIGHT;
 
     if (!stored) localStorage.setItem(ThemeConstant.THEME, theme);
 
@@ -83,10 +160,10 @@ export class AppComponent implements OnInit {
   private applyTheme(theme: string): void {
     const dark = theme === ThemeConstant.DARK;
     this.isDarkMode.set(dark);
-    document.documentElement.classList.toggle(ThemeConstant.DARK, dark);
+    this.document.documentElement.classList.toggle(ThemeConstant.DARK, dark);
   }
 
   private setCssVariable(variableName: string, value: string): void {
-    document.documentElement.style.setProperty(variableName, value);
+    this.document.documentElement.style.setProperty(variableName, value);
   }
 }

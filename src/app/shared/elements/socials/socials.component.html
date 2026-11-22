@@ -1,4 +1,20 @@
-@if (socialsMapped(); as socials) {
+@if (plain()) {
+  <ul class="flex flex-wrap gap-2">
+    @for (social of socialsLabelled(); track social.redirect ?? social.icon) {
+      @if (social.redirect) {
+        <li>
+          <a [href]="social.redirect" target="_blank" rel="noopener" class="ed-chip group">
+            {{ social.label }}
+            <open-profiler-icon
+              class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              [name]="icons.ArrowUpRight"
+            />
+          </a>
+        </li>
+      }
+    }
+  </ul>
+} @else if (socialsMapped(); as socials) {
   @if (socials.length) {
     <div class="flex flex-wrap gap-2 mx-auto items-center w-full">
       @for (social of socials; track social.icon) {
@@ -7,6 +23,7 @@
             <img
               width="20"
               height="20"
+              class="h-5 w-5"
               imageErrorHandler
               [alt]="social.icon"
               [ngSrc]="social.link"

@@ -1,17 +1,23 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { DurationPipe } from '@open-profiler/pipes/duration.pipe';
 import { ExperienceModel } from '@open-profiler/models/experience.model';
 import { BadgesComponent } from '../badges/badges.component';
 
+/**
+ * Experience or education entries. At the top level they render as a vertical timeline; entries
+ * nested inside another entry (`nested`) render as plain stacked cards.
+ */
 @Component({
   standalone: true,
   selector: 'open-profiler-experience',
   styleUrl: './experience.component.scss',
-  imports: [DatePipe, BadgesComponent],
+  imports: [DatePipe, DurationPipe, BadgesComponent],
   templateUrl: './experience.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
   colorBadges = input<string>('');
   experiences = input<ExperienceModel[]>([]);
+  nested = input(false);
 }

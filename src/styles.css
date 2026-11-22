@@ -1,0 +1,133 @@
+@import './fonts.css';
+@import 'tailwindcss';
+
+@variant dark (&:where(.dark, .dark *));
+
+/*
+ * Editorial palette. `--light`, `--dark` and `--primary` come from the config (see AppComponent);
+ * the remaining tones are fixed, warm neutrals tuned for contrast on both backgrounds.
+ */
+:root {
+  --paper: var(--light, #ffffff);
+  --ink: #0a0a0b;
+  --muted: #6b6b73;
+  --rule: #ececef;
+  /* `--primary` is for fills (blocks, bands, rules). `--accent` is its text-safe shade. */
+  --accent: color-mix(in oklab, var(--primary, #1ca955) 72%, black);
+  /* A light wash of the primary color, used as a background. */
+  --tint: color-mix(in oklab, var(--primary, #1ca955) 13%, var(--paper));
+}
+
+.dark {
+  --paper: var(--dark, #0a0a0b);
+  --ink: #f2f2f3;
+  --muted: #9a9aa3;
+  --rule: #26262b;
+  /* The primary color lightened so links and numbers keep their contrast on a dark page. */
+  --accent: color-mix(in oklab, var(--primary, #1ca955) 80%, white);
+  --tint: color-mix(in oklab, var(--primary, #1ca955) 16%, var(--paper));
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-tint: var(--tint);
+
+  --color-dark: var(--dark);
+  --color-light: var(--light);
+  --color-primary: var(--primary);
+  --color-dark-card: var(--dark-card);
+  --color-light-card: var(--light-card);
+  --color-dark-second-level: var(--dark-second-level);
+  --color-light-second-level: var(--light-second-level);
+
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+}
+
+@layer components {
+  body {
+    @apply bg-paper text-ink font-sans text-base leading-relaxed antialiased;
+  }
+
+  /* Content column shared by the header, the nav and the footer. */
+  .ed-container {
+    @apply mx-auto w-[min(calc(100%-3rem),64rem)];
+  }
+
+  /* A section: a small heading, then the content, with plenty of air around it. */
+  .ed-section {
+    @apply mx-auto mt-24 flex w-[min(calc(100%-3rem),64rem)] scroll-mt-20 flex-col gap-8 md:mt-32;
+  }
+
+  /* Solid call-to-action button (add `group` to animate its arrow): ink on paper, lifts and turns accent on hover. */
+  .ed-button {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-accent hover:shadow-md active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none;
+  }
+
+  /* Outlined pill for secondary actions and links (add `group` to animate an icon inside). */
+  .ed-chip {
+    @apply inline-flex cursor-pointer items-center gap-1 rounded-full border border-rule px-3.5 py-1.5 text-sm text-muted transition-all duration-200 hover:-translate-y-px hover:border-ink hover:text-ink hover:shadow-sm active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none;
+  }
+
+  /* Text link: a faint underline, and a stronger accent line that draws itself in on hover. */
+  .ed-link {
+    padding-bottom: 1px;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--accent) 35%, transparent), color-mix(in oklab, var(--accent) 35%, transparent)),
+      linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size:
+      100% 1px,
+      0 1px;
+    transition: background-size 0.3s ease;
+
+    &:hover {
+      background-size:
+        100% 1px,
+        100% 1px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  }
+
+}
+
+/* `animations: false` in the config switches every animation and transition off. */
+.no-motion,
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

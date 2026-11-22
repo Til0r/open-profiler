@@ -1,194 +1,148 @@
 @if (openProfilerConfig(); as openProfilerConfig) {
-  <main class="flex flex-col md:gap-20 gap-10 items-center">
-    <section class="intro md:p-36 py-20 relative bg-primary">
-      <div class="absolute right-4 top-4 text-white cursor-pointer">
-        <div class="switchColorScheme">
-          <label class="switch inline-block relative" aria-label="Toggle dark mode">
-            <input
-              type="checkbox"
-              class="hidden invisible"
-              (click)="switchColorScheme()"
-              [checked]="isDarkMode()"
-              aria-label="Toggle dark mode"
-            />
-            <span
-              class="slider absolute cursor-pointer top-0 left-0 right-0 bottom-0 rounded-2xl"
-            ></span>
-          </label>
-        </div>
-      </div>
+  <main>
+    <open-profiler-nav [items]="navItems()">
+      <label class="relative inline-block h-7 w-12 shrink-0 cursor-pointer sm:h-8 sm:w-14" aria-label="Toggle dark mode">
+        <input
+          type="checkbox"
+          role="switch"
+          class="peer sr-only"
+          aria-label="Toggle dark mode"
+          [checked]="isDarkMode()"
+          (click)="switchColorScheme()"
+        />
+        <!-- Track with a sun knob; checked, the knob slides right and turns into a moon. -->
+        <span
+          class="absolute inset-0 rounded-2xl bg-muted/10 transition-colors duration-[400ms] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent motion-reduce:transition-none before:absolute before:top-1/2 before:left-[0.3rem] before:size-[1.4rem] before:-translate-y-1/2 before:rounded-2xl before:bg-[linear-gradient(40deg,#ff0080,#ff8c00_70%)] before:transition-all before:duration-[400ms] before:content-[''] peer-checked:before:left-[calc(100%-1.7rem)] peer-checked:before:bg-none peer-checked:before:bg-paper peer-checked:before:shadow-[inset_-3px_-2px_5px_-2px_#8983f7,inset_-10px_-4px_0_0_#a3dafb] motion-reduce:before:transition-none"
+        ></span>
+      </label>
+    </open-profiler-nav>
 
-      @if (openProfilerConfig.banner; as banner) {
-        <div class="flex md:flex-row flex-col gap-4 items-center max-w-4xl md:m-auto">
-          @if (banner.avatarUrl; as avatarUrl) {
-            <img
-              width="960"
-              height="1280"
-              [alt]="banner.name + ' avatar'"
-              imageErrorHandler
-              [ngSrc]="avatarUrl"
-              class="rounded-full w-[120px] h-[120px] object-cover"
-            />
-          }
-
-          <div class="flex flex-col gap-2">
-            @if (banner.name; as name) {
-              <h1
-                class="md:text-5xl text-3xl font-bold text-white w-full md:text-start text-center"
-              >
-                {{ name }}
-              </h1>
-            }
-
-            @if (banner.role; as role) {
-              <p class="md:text-2xl text-lg text-white md:text-start text-center">{{ role }}</p>
-            }
-
-            <div class="flex flex-row md:items-center gap-2 w-full">
-              @if (banner.city; as city) {
-                <p class="text-lg text-white md:mx-0 mx-auto">🏠 {{ city }}</p>
-              }
-            </div>
-          </div>
-        </div>
-
-        @if (banner.socials; as socials) {
-          <div class="absolute bottom-4 right-4">
-            <open-profiler-socials [socials]="socials" [color]="'fff'"></open-profiler-socials>
-          </div>
+    @if (openProfilerConfig.banner; as banner) {
+      <header class="ed-container flex flex-col items-start gap-6 pt-16 md:pt-24">
+        @if (banner.avatarUrl; as avatarUrl) {
+          <img
+            width="400"
+            height="500"
+            priority
+            imageErrorHandler
+            [ngSrc]="avatarUrl"
+            [alt]="banner.name + ' portrait'"
+            class="size-28 rounded-full object-cover md:size-32"
+          />
         }
-      }
-    </section>
+
+        <div class="flex flex-col gap-1">
+          @if (banner.name; as name) {
+            <h1 class="text-3xl font-medium tracking-tight md:text-4xl">{{ name }}</h1>
+          }
+          @if (banner.role; as role) {
+            <p class="text-muted">{{ role }}@if (banner.city; as city) {, {{ city }}}</p>
+          }
+        </div>
+
+        @if (headlineParts(); as parts) {
+          <p
+            class="max-w-xl text-xl leading-snug font-medium tracking-tight text-balance md:text-2xl"
+          >
+            {{ parts.before }}@if (parts.mark) {<mark
+                class="rounded-sm bg-primary/25 px-1 whitespace-nowrap text-inherit [box-decoration-break:clone]"
+                >{{ parts.mark }}</mark
+              >}{{ parts.after }}
+          </p>
+        }
+
+        <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-3">
+          @if (openProfilerConfig.contact; as contact) {
+            <a class="ed-button group" [href]="'mailto:' + contact.mail">
+              Say hello
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                >→</span
+              >
+            </a>
+          }
+          @if (banner.socials; as socials) {
+            <open-profiler-socials [socials]="socials" [plain]="true"></open-profiler-socials>
+          }
+        </div>
+      </header>
+    }
 
     @if (openProfilerConfig.about; as about) {
-      <section>
-        <h2>😊 <span> About me </span></h2>
-        <div class="flex flex-col gap-4">
-          <p class="dark:text-gray-200 text-gray-600" [innerHTML]="about"></p>
-        </div>
+      <section class="ed-section" [id]="sections.ABOUT.id">
+        <open-profiler-section-title [title]="sections.ABOUT.label" />
+        <p
+          class="hyphens-auto text-justify text-base leading-relaxed text-muted [&_strong]:font-medium [&_strong]:text-ink"
+          [innerHTML]="about"
+        ></p>
       </section>
     }
 
     @if (openProfilerConfig.education; as education) {
       @if (education.length) {
-        <section>
-          <h2>📚 <span> Education </span></h2>
-          <open-profiler-experience
-            [experiences]="education"
-            [colorBadges]="colorBadges()"
-          ></open-profiler-experience>
+        <section class="ed-section" [id]="sections.EDUCATION.id">
+          <open-profiler-section-title [title]="sections.EDUCATION.label" />
+          <open-profiler-experience [experiences]="education"></open-profiler-experience>
         </section>
       }
     }
 
     @if (openProfilerConfig.badges; as badges) {
       @if ((badges | json) !== '{}') {
-        <section>
-          <h2>💡 <span> Skills </span></h2>
-          <div class="flex flex-col gap-4">
-            @for (area of badges | keyvalue; track area.key) {
-              @if (area.value.length) {
-                <h3>{{ area.key }}</h3>
-                <open-profiler-badges [list]="area.value"></open-profiler-badges>
-              }
-            }
-          </div>
+        <section class="ed-section" [id]="sections.SKILLS.id">
+          <open-profiler-section-title [title]="sections.SKILLS.label" />
+          <open-profiler-badges class="block" [list]="skills()"></open-profiler-badges>
         </section>
       }
     }
 
     @if (openProfilerConfig.experiences; as experiences) {
       @if (experiences.length) {
-        <section>
-          <h2>💼 <span> Experience </span></h2>
-          <open-profiler-experience
-            [experiences]="experiences"
-            [colorBadges]="colorBadges()"
-          ></open-profiler-experience>
+        <section class="ed-section" [id]="sections.EXPERIENCE.id">
+          <open-profiler-section-title [title]="sections.EXPERIENCE.label" />
+          <open-profiler-experience [experiences]="experiences"></open-profiler-experience>
         </section>
       }
     }
 
     @if (openProfilerConfig.projects; as projects) {
       @if (projects.length) {
-        <section>
-          <h2>
-            📂
-            <span>
-              Projects <span class="text-lg italic">{{ projects.length }}</span>
-            </span>
-          </h2>
-          <div class="flex gap-4 w-full snap-x snap-mandatory overflow-scroll py-2">
+        <section class="ed-section" [id]="sections.PROJECTS.id">
+          <open-profiler-section-title [title]="sections.PROJECTS.label" />
+          <div class="grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             @for (project of projects; track project.name) {
-              <div
-                class="snap-start md:w-98 w-74 shrink-0 flex flex-col gap-4 rounded-2xl shadow-sm p-6 dark:bg-dark-card bg-light-card"
-              >
-                <div class="flex flex-col gap-2">
-                  <h3 class="flex flex-col gap-2">
-                    @if (project.redirect; as redirect) {
-                      <a [href]="redirect" target="_blank" rel="noopener">
-                        🔗 {{ project.name }}
-                      </a>
-                    } @else {
-                      🔗 {{ project.name }}
-                    }
-                  </h3>
-                  <div class="min-h-5">
-                    @if (project.socials; as socials) {
-                      <open-profiler-socials
-                        [socials]="socials"
-                        [color]="colorBadges()"
-                      ></open-profiler-socials>
-                    }
-                  </div>
-                </div>
-                <div class="flex flex-col gap-4 justify-between h-full">
-                  @if (project.heroLink; as heroLink) {
-                    <img
-                      loading="lazy"
-                      width="350"
-                      height="350"
-                      imageErrorHandler
-                      [ngSrc]="heroLink"
-                      [alt]="project.name"
-                      class="overflow-hidden rounded-2xl object-center my-auto h-48 object-cover"
-                    />
-                  }
-
-                  <p class="dark:text-white text-gray-600 line-clamp-4">
-                    {{ project.description }}
-                  </p>
-                </div>
-              </div>
+              <open-profiler-project-card [project]="project" />
             }
           </div>
         </section>
       }
     }
 
-    @if (openProfilerConfig.contact; as contact) {
-      <section>
-        <h2>📧 <span> Contact </span></h2>
-        <div class="flex md:flex-row flex-col gap-4">
-          <p class="dark:text-gray-200 text-gray-600">
-            {{ contact.description }}
-          </p>
-          <a
-            href="mailto:{{ contact.mail }}"
-            class="inline-flex items-center justify-end rounded-2xl px-4 py-2 text-white opacity-90 hover:opacity-100 h-fit w-fit ml-auto shadow-sm bg-primary"
-          >
-            Contact
-          </a>
-        </div>
+    @if (githubStats(); as stats) {
+      <section class="ed-section" [id]="sections.ACTIVITY.id">
+        <open-profiler-section-title [title]="sections.ACTIVITY.label" />
+        <open-profiler-github-stats [stats]="stats" />
       </section>
     }
 
-    <footer class="w-full py-12 text-center bg-primary">
-      <p class="text-white md:text-lg">
-        © {{ currentYear }} - Made with ❤️ with
-        <a href="https://github.com/til0r/open-profiler" class="font-bold" target="_blank" rel="noopener">
-          open-profiler
-        </a>
+    @if (openProfilerConfig.contact; as contact) {
+      <section class="ed-section" [id]="sections.CONTACT.id">
+        <open-profiler-section-title [title]="sections.CONTACT.label" />
+        <open-profiler-contact [contact]="contact" />
+      </section>
+    }
+
+    <footer class="ed-container mt-24 pb-12 text-sm text-muted md:mt-28">
+      <p>
+        © {{ currentYear }} {{ openProfilerConfig.banner?.name }} · Built with
+        <a
+          href="https://github.com/til0r/open-profiler"
+          class="ed-link"
+          target="_blank"
+          rel="noopener"
+          >open-profiler</a
+        >
       </p>
     </footer>
   </main>

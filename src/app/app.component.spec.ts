@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { openProfilerConfig } from '@open-profiler/config/open-profiler.config';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -14,10 +15,10 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should render the banner name from the config', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, open-profiler');
+    expect(compiled.querySelector('h1')?.textContent).toContain(openProfilerConfig.banner?.name);
   });
 });

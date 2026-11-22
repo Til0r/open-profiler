@@ -1,0 +1,6 @@
+<h2 class="flex items-baseline gap-2 text-lg font-medium tracking-tight">
+  {{ title() }}
+  @if (count(); as count) {
+    <span class="text-sm font-normal text-muted tabular-nums">{{ count }}</span>
+  }
+</h2>
