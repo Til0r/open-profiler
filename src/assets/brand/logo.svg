@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open Profiler">
+  <rect width="64" height="64" rx="16" fill="#1ca955"/>
+  <circle cx="32" cy="24" r="9" fill="#ffffff"/>
+  <path d="M13 53c0-10.5 8.2-17 19-17s19 6.5 19 17z" fill="#ffffff"/>
+</svg>
