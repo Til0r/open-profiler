@@ -15,7 +15,7 @@
     "declaration": false,
     "experimentalDecorators": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
@@ -42,6 +42,9 @@
       ],
       "@open-profiler/directives/*": [
         "./src/app/shared/directives/*"
+      ],
+      "@open-profiler/pipes/*": [
+        "./src/app/shared/pipes/*"
       ],
       "@open-profiler/env/*": [
         "./src/environments/*"
