@@ -3,10 +3,16 @@
     "badges": "#3EA44F",
     "primary": "#1ca955"
   },
+  "animations": true,
+  "github": {
+    "username": "Til0r"
+  },
   "banner": {
     "name": "Antonio Santangelo",
-    "role": "Senior Front End Developer",
+    "role": "Software Engineer & Co-Founder of Infofusion AI",
     "city": "Milan",
+    "headline": "I design and build web applications and AI-powered products, from architecture to launch.",
+    "headlineHighlight": "AI-powered products",
     "socials": [
       {
         "icon": "linkedin",
@@ -25,58 +31,97 @@
         "redirect": "https://medium.com/@sntangelo"
       }
     ],
-    "avatarUrl": "./assets/avatar.jpeg"
+    "avatarUrl": "./assets/avatar.webp"
   },
-  "about": "Hi, I'm Antonio, a Senior Front-End Software Developer with 5+ years of experience. I'm passionate about crafting powerful web applications for exceptional user experiences. My expertise lies in Angular development and a solid understanding of modern web technologies. <br /> My motto: 'Code until inspiration runs dry.' 🚀",
+  "about": "Hi, I'm Antonio, Software Engineer and Co-Founder of <strong>Infofusion AI</strong>. I have 10+ years of experience building web applications with Angular and TypeScript, and lately AI-powered products. I've led frontend architecture on large enterprise platforms, including a Module Federation setup that unified 15 apps, and shipped products on my own: a mobile app with live data from 450+ emergency rooms, VS Code extensions and open source tools. <br /><br /> I like taking an idea from concept to launch. <br/>My motto is <em><b>Code until inspiration runs dry.</b></em>",
   "experiences": [
+    {
+      "title": "Co-founder & Frontend Engineer",
+      "company": "Infofusion AI",
+      "date": {
+        "start": "2025-07-01"
+      },
+      "badges": [
+        {
+          "label": "Angular",
+          "icon": "angular"
+        },
+        {
+          "label": "TypeScript",
+          "icon": "typescript"
+        },
+        {
+          "label": "NgRx",
+          "icon": "ngrx"
+        },
+        {
+          "label": "RxJS",
+          "icon": "reactiveX"
+        },
+        {
+          "label": "Tailwind CSS",
+          "icon": "tailwindcss"
+        },
+        {
+          "label": "Supabase",
+          "icon": "supabase"
+        }
+      ],
+      "description": "Co-founded Infofusion AI, a multi-tenant SaaS platform where specialized AI agents run document-heavy workflows in regulated industries. The agents turn conversations and documents into structured case files, apply business rules grounded in cited sources, fill in forms and connect to existing CRM and back-office systems. Workflows are configurable, with human approval steps and an auditable history. Besides frontend engineering, I work on product design, UX, brand, go-to-market (SEO, AEO) and funding applications such as NVIDIA Inception and AWS startup credits."
+    },
     {
       "title": "Senior Frontend Developer",
       "company": "Aruba.it",
       "date": {
-        "start": "2024-06-01"
+        "start": "2024-06-01",
+        "end": "2026-03-31"
       },
       "badges": [
         {
-          "label": "angular",
+          "label": "Angular",
           "icon": "angular"
         },
         {
-          "label": "angular material",
+          "label": "Angular Material",
           "icon": "angular"
         },
         {
-          "label": "tailwindcss",
+          "label": "Tailwind CSS",
           "icon": "tailwindcss"
         },
         {
-          "label": "ionic",
+          "label": "Ionic",
           "icon": "ionic"
         },
         {
-          "label": "capacitor",
+          "label": "Capacitor",
           "icon": "capacitor"
         },
         {
-          "label": "rxjs",
-          "icon": "reactiveX"
+          "label": "Cordova",
+          "icon": "apachecordova"
         },
         {
-          "label": "nodejs",
-          "icon": "nodedotjs"
-        },
-        {
-          "label": "docker",
+          "label": "Docker",
           "icon": "docker"
         },
         {
-          "label": "firebase",
+          "label": "Node.js",
+          "icon": "nodedotjs"
+        },
+        {
+          "label": "Firebase",
           "icon": "firebase"
+        },
+        {
+          "label": "RevenueCat",
+          "icon": "revenuecat"
         }
       ],
-      "description": "Designed and developed the core of the Fatturazione Elettronica platform, leading an architectural reengineering focused on scalability, multi-tenancy, and configuration-driven customization. Also managed the acquisition of Scontrina, a receipt generation platform for e-commerce, integrating it into the company's systems and driving improvements and product evolution. Served as technical lead, guiding both the product roadmap and the development team."
+      "description": "Designed and built the core of the Fatturazione Elettronica platform and led its re-architecture for scalability, multi-tenancy and configuration-driven customization. Managed the acquisition of Scontrina, a receipt generation platform for e-commerce, integrated it into the company's systems and kept evolving the product. Technical lead for both the team and the product roadmap."
     },
     {
-      "title": "Senior Frontend Developer",
+      "title": "Senior Full Stack Developer",
       "company": "Gruppo Distribuzione SPA",
       "date": {
         "end": "2024-05-31",
@@ -84,141 +129,182 @@
       },
       "badges": [
         {
-          "label": "angular",
+          "label": "Angular",
           "icon": "angular"
         },
         {
-          "label": "rxjs",
-          "icon": "reactiveX"
+          "label": "Angular Material",
+          "icon": "angular"
         },
         {
-          "label": "nodejs",
-          "icon": "nodedotjs"
+          "label": "Tailwind CSS",
+          "icon": "tailwindcss"
         },
         {
-          "label": "docker",
-          "icon": "docker"
+          "label": "Python",
+          "icon": "python"
         },
         {
-          "label": "firebase",
-          "icon": "firebase"
-        },
-        {
-          "label": "ionic",
+          "label": "Ionic",
           "icon": "ionic"
         },
         {
-          "label": "python",
-          "icon": "python"
+          "label": "MySQL",
+          "icon": "mysql"
+        },
+        {
+          "label": "Kubernetes",
+          "icon": "kubernetes"
+        },
+        {
+          "label": "Docker",
+          "icon": "docker"
         }
       ],
-      "description": "Led frontend architecture and team development using Angular 12+, building a custom web kit and integrating 15+ apps via Webpack Module Federation. Designed a chatbot system to enhance customer care through NLP tools, and developed Python services and automation scripts to optimize workflows. Created a high-usage Ionic app for secure green pass scanning during the pandemic."
+      "description": "Led a team building frontend architectures with Angular 12+. Created a custom web kit to unify common functionality and cut code duplication, and used Webpack Module Federation to merge 15 apps into one. Built a customer-care chatbot: a chat interface, a tool for creating simplified conversational models and an analysis tool to monitor and tune the NLP models. Wrote Python web services and automation scripts on MySQL. Designed an Ionic app for scanning green passes, with over 1 million scans during the pandemic."
     },
     {
       "title": "Software Developer",
       "company": "Sync Lab S.r.l",
       "date": {
         "end": "2021-07-01",
-        "start": "2018-11-01"
+        "start": "2018-12-01"
       },
       "badges": [
         {
-          "label": "angular",
+          "label": "Angular",
           "icon": "angular"
         },
         {
-          "label": "nodejs",
-          "icon": "nodedotjs"
+          "label": "Bootstrap",
+          "icon": "bootstrap"
         },
         {
-          "label": "firebase",
-          "icon": "firebase"
-        },
-        {
-          "label": "ionic",
-          "icon": "ionic"
+          "label": "Java",
+          "icon": "openjdk"
         }
       ],
       "children": [
         {
-          "title": "Consultant Angular Developer",
-          "company": "Ministero della Giustizia",
+          "title": "Consultant Frontend Developer",
+          "company": "Engineering, for Ministero della Giustizia",
           "date": {
-            "end": "2020-10-01",
-            "start": "2021-07-01"
-          },
-          "badges": [
-            {
-              "label": "angular",
-              "icon": "angular"
-            },
-            {
-              "label": "rxjs",
-              "icon": "reactiveX"
-            }
-          ],
-          "description": "Developed three platforms Webkit, Portale Servizi Casellario, and Casellario Beccaria, focusing on reusable components and consistent UI. Custom Webkit components were shared across portals, ensuring alignment with AgID UI/UX guidelines."
-        },
-        {
-          "title": "Consultant Full Stack",
-          "company": "Aktive Reply",
-          "date": {
-            "end": "2019-09-01",
+            "end": "2021-07-01",
             "start": "2020-10-01"
           },
           "badges": [
             {
-              "label": "angular",
+              "label": "Angular",
               "icon": "angular"
             },
             {
-              "label": "rxjs",
-              "icon": "reactiveX"
+              "label": "Angular Material",
+              "icon": "angular"
             },
             {
-              "label": "java",
-              "icon": "java"
+              "label": "Bootstrap",
+              "icon": "bootstrap"
+            }
+          ],
+          "description": "Developed three platforms: Webkit, Portale Servizi Casellario and Casellario Beccaria. Custom Webkit components were reused across the portals, following AgID UI/UX standards."
+        },
+        {
+          "title": "Consultant AEM Developer",
+          "company": "Aktive Reply",
+          "date": {
+            "end": "2020-10-01",
+            "start": "2019-09-01"
+          },
+          "badges": [
+            {
+              "label": "Angular",
+              "icon": "angular"
+            },
+            {
+              "label": "JavaScript",
+              "icon": "javascript"
             },
             {
               "label": "AEM",
               "icon": "aem"
+            },
+            {
+              "label": "OSGi",
+              "icon": "osgi"
+            },
+            {
+              "label": "Sling",
+              "icon": "apachesling"
+            },
+            {
+              "label": "Java",
+              "icon": "openjdk"
+            },
+            {
+              "label": "HTML",
+              "icon": "html5"
+            },
+            {
+              "label": "HTL",
+              "icon": "html5"
             }
           ],
-          "description": "Experience in AEM development for high-profile clients including BNL and PRADA, delivering tailored content management solutions aligned with brand and performance standards."
+          "description": "Developed AEM sites for prominent clients such as BNL and PRADA."
         },
         {
           "title": "Consultant Angular Developer",
           "company": "REV Gestione Crediti S.p.A.",
           "date": {
-            "end": "2019-02-01",
-            "start": "2019-12-01"
+            "end": "2019-10-01",
+            "start": "2019-02-01"
           },
           "badges": [
             {
-              "label": "angular",
+              "label": "Angular",
               "icon": "angular"
             },
             {
-              "label": "rxjs",
-              "icon": "reactiveX"
+              "label": "TypeScript",
+              "icon": "typescript"
+            },
+            {
+              "label": "Angular Material",
+              "icon": "angular"
+            },
+            {
+              "label": "HTML5 / CSS3",
+              "icon": "html5"
+            },
+            {
+              "label": "JavaScript",
+              "icon": "javascript"
+            },
+            {
+              "label": "jQuery",
+              "icon": "jquery"
             }
           ],
-          "description": "Led the restructuring of the company’s Information System, including both Intranet and public-facing Internet platforms, improving accessibility and system efficiency."
+          "description": "Led the restructuring of the company's Information System, covering both the Intranet and the public Internet platforms."
         }
-      ]
+      ],
+      "description": "Built the Employee Attendance Tracking process within a broader enterprise ERP project."
     }
   ],
   "projects": [
     {
       "name": "Bizcardo",
-      "description": "Create and share digital business cards instantly. A modern platform to build your professional identity and network effortlessly, replacing traditional paper cards with a smart digital experience.",
-      "heroLink": "./assets/bizcardo.png",
+      "description": "Create and share digital business cards instantly, instead of printing paper ones.",
+      "heroLink": "./assets/bizcardo.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://bizcardo.it/"
     },
     {
       "name": "System Versions",
       "description": "A VS Code extension that shows versions of key dev tools in the sidebar, so you can check your setup instantly without using the terminal.",
-      "heroLink": "./assets/system-versions-preview.png",
+      "heroLink": "./assets/system-versions-preview.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://marketplace.visualstudio.com/items?itemName=til0r.syv",
       "socials": [
         {
@@ -233,8 +319,10 @@
     },
     {
       "name": "Pronto soccorso",
-      "description": "Pronto Soccorso Italia is an app that helps you quickly find and access emergency services across Italy, using real-time data and geolocation technology.",
-      "heroLink": "./assets/pronto-soocorso.jpeg",
+      "description": "An app that shows the live status of emergency rooms across Italy. A Python scraper collects data from over 450 hospital websites, and a serverless backend on AWS serves it to the iOS and Android apps.",
+      "heroLink": "./assets/pronto-soccorso.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://www.prontosoccorsoitalia.it/",
       "socials": [
         {
@@ -245,12 +333,21 @@
           "icon": "googleplay",
           "redirect": "https://play.google.com/store/apps/details?id=com.prontosoccorsoitalia.android"
         }
+      ],
+      "stack": [
+        "TypeScript",
+        "Python",
+        "SwiftUI",
+        "Firebase",
+        "AWS"
       ]
     },
     {
       "name": "OpenStream",
-      "description": "A platform that simplifies NFT trading, providing deep analytics for market control. Desktop & Mobile support, collaborative code enhancement with NFT communities",
-      "heroLink": "./assets/open-stream.jpeg",
+      "description": "An NFT trading platform with market analytics, built as a PWA with Angular. It includes Solidity smart contracts on Ethereum, Merkle tree tooling in Node.js and mint data pulled from OpenSea.",
+      "heroLink": "./assets/open-stream.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://www.openstreamnft.com/",
       "socials": [
         {
@@ -273,12 +370,21 @@
           "icon": "web3dotjs",
           "redirect": "https://www.alchemy.com/dapps/openstream-nft"
         }
+      ],
+      "stack": [
+        "Angular",
+        "Tailwind CSS",
+        "Node.js",
+        "Solidity",
+        "Python"
       ]
     },
     {
       "name": "Open profiler",
-      "description": "Build your unique online presence with Open Profiler a responsive and feature-rich portfolio, easily tailored to showcase your skills, experience, and projects",
-      "heroLink": "./assets/open-profiler.png",
+      "description": "An open source Angular portfolio template, configured through a single JSON file.",
+      "heroLink": "./assets/open-profiler.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://open-profiler.netlify.app/",
       "socials": [
         {
@@ -289,8 +395,10 @@
     },
     {
       "name": "Version Wizard",
-      "description": "Streamline your frontend project management with Version Wizard, the essential extension that simplifies tagging and building new versions effortlessly",
-      "heroLink": "./assets/tag_version_with_build.gif",
+      "description": "A VS Code extension that tags and builds new versions of a frontend project from the editor.",
+      "heroLink": "./assets/version-wizard.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://marketplace.visualstudio.com/items?itemName=til0r.version-wizard",
       "socials": [
         {
@@ -305,8 +413,10 @@
     },
     {
       "name": "Twitch Points Collector",
-      "description": "Automate your Twitch point collection, the must-have extension that effortlessly gathers your channel points—no clicks required! Sit back, enjoy your favorite streams, and let it do the work for you.",
-      "heroLink": "./assets/twitch-points-auto-collector.png",
+      "description": "A Chrome extension that collects Twitch channel points automatically.",
+      "heroLink": "./assets/twitch-points-auto-collector.webp",
+      "heroWidth": 1280,
+      "heroHeight": 800,
       "redirect": "https://chromewebstore.google.com/detail/twitch-points-auto-collec/cackkknkjnchcemedibohdnlejfgdben",
       "socials": [
         {
@@ -326,87 +436,131 @@
   ],
   "contact": {
     "mail": "sntangelo@gmail.com",
-    "description": "Feel free to reach out to me if you have any questions or collaboration opportunities. I am open to new challenges and projects."
+    "description": "Write to me about a collaboration or a project you have in mind."
   },
   "education": [
     {
       "title": "Diploma from Technical Institute in Computer Science and Telecommunications",
-      "company": "Istituo Tecnico Fondazione Villaggio dei Ragazzi",
+      "company": "Istituto Tecnico Fondazione Villaggio dei Ragazzi",
       "date": {
-        "end": "2013-09-01",
-        "start": "2018-09-01"
+        "end": "2018-07-01",
+        "start": "2013-09-01"
       }
     }
   ],
   "badges": {
-    "tech stack": [
+    "Frontend": [
       {
-        "label": "angular",
+        "label": "Angular",
         "icon": "angular"
       },
       {
-        "label": "typescript",
+        "label": "TypeScript",
         "icon": "typescript"
       },
       {
-        "label": "javascript",
+        "label": "JavaScript",
         "icon": "javascript"
       },
       {
-        "label": "tailwindcss",
+        "label": "RxJS",
+        "icon": "reactiveX"
+      },
+      {
+        "label": "NgRx",
+        "icon": "ngrx"
+      },
+      {
+        "label": "Tailwind CSS",
         "icon": "tailwindcss"
       },
       {
-        "label": "bootstrap",
+        "label": "Bootstrap",
         "icon": "bootstrap"
       },
       {
-        "label": "redux",
+        "label": "HTML5",
+        "icon": "html5"
+      },
+      {
+        "label": "Ionic",
+        "icon": "ionic"
+      },
+      {
+        "label": "Capacitor",
+        "icon": "capacitor"
+      },
+      {
+        "label": "Cordova",
+        "icon": "apachecordova"
+      },
+      {
+        "label": "Redux",
         "icon": "redux"
       },
       {
-        "label": "electron",
+        "label": "Electron",
         "icon": "electron"
       },
       {
-        "label": "rxjs",
-        "icon": "reactiveX"
+        "label": "Webpack",
+        "icon": "webpack"
+      }
+    ],
+    "AI & Backend": [
+      {
+        "label": "Python",
+        "icon": "python"
+      },
+      {
+        "label": "Flask",
+        "icon": "flask"
+      },
+      {
+        "label": "Node.js",
+        "icon": "nodedotjs"
+      },
+      {
+        "label": "Supabase",
+        "icon": "supabase"
+      },
+      {
+        "label": "Firebase",
+        "icon": "firebase"
+      },
+      {
+        "label": "MySQL",
+        "icon": "mysql"
+      },
+      {
+        "label": "Java",
+        "icon": "openjdk"
+      }
+    ],
+    "Tools & Web3": [
+      {
+        "label": "Docker",
+        "icon": "docker"
+      },
+      {
+        "label": "Kubernetes",
+        "icon": "kubernetes"
+      },
+      {
+        "label": "Swift",
+        "icon": "swift"
       },
       {
         "label": "npm",
         "icon": "npm"
       },
       {
-        "label": "ionic",
-        "icon": "ionic"
-      },
-      {
-        "label": "python",
-        "icon": "python"
-      },
-      {
-        "label": "flask",
-        "icon": "flask"
-      },
-      {
-        "label": "webpack",
-        "icon": "webpack"
-      },
-      {
-        "label": "web3.js",
+        "label": "Web3.js",
         "icon": "web3.js"
       },
       {
-        "label": "solidity",
+        "label": "Solidity",
         "icon": "solidity"
-      },
-      {
-        "label": "firebase",
-        "icon": "firebase"
-      },
-      {
-        "label": "docker",
-        "icon": "docker"
       }
     ]
   }

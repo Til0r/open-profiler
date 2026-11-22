@@ -1,9 +1,9 @@
 {
     "url": "https://antoniosantangelo.it/",
-    "type": "website",
+    "type": "profile",
     "card": "summary_large_image",
-    "title": "Antonio Santangelo",
-    "image": "/assets/open-profiler.png",
-    "domain": "domain",
-    "description": "Hi, I'm Antonio, a Senior Front-End Software Developer with 5+ years of experience. I'm passionate about crafting powerful web applications for exceptional user experiences. My expertise lies in Angular development and a solid understanding of modern web technologies."
+    "title": "Antonio Santangelo | Software Engineer, Infofusion AI",
+    "image": "https://antoniosantangelo.it/assets/og-image.png",
+    "domain": "antoniosantangelo.it",
+    "description": "Antonio Santangelo is a Software Engineer and Co-Founder of Infofusion AI, focused on Angular, AI agents and workflow automation."
 }
