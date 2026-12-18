@@ -72,7 +72,7 @@ npm run build
 
 The static site lands in `dist/open-profiler/browser`. Upload that folder to any static host, such as Netlify, Cloudflare or GitHub Pages.
 
-For Cloudflare there is a ready-made path: copy [`.env.example`](./.env.example) to `.env` and set `CLOUDFLARE_ACCOUNT_ID` (git ignores `.env`, so the ID never reaches the repository), edit the worker name and route in [`cloudflare.config.ts`](./cloudflare.config.ts), then run `npm run deploy:cloudflare`. In GitHub Actions, store the same value as a repository secret. It builds the site, wraps the output for Cloudflare and deploys it.
+For Cloudflare there is a ready-made path: copy [`.env.example`](./.env.example) to `.env` and set `CLOUDFLARE_ACCOUNT_ID` (git ignores `.env`, so the ID never reaches the repository), edit the worker name and route in [`cloudflare.config.ts`](./cloudflare.config.ts), then run `npm run deploy:cloudflare`. In GitHub Actions, the [deploy workflow](./.github/workflows/deploy.yml) reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from repository secrets, and waits for approval on a `production` environment. It builds the site, wraps the output for Cloudflare and deploys it.
 
 If you push a tag, the [release workflow](./.github/workflows/release.yml) builds the project and attaches the archive to a GitHub release.
 
