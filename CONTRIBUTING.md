@@ -35,6 +35,22 @@ If you encounter any issues or have suggestions, please open an issue on the [is
 - Make sure your code passes all tests.
 - Squash your commits before merging.
 
+## Before You Open a Pull Request
+
+Run the same checks as the CI workflow:
+
+```bash
+npx ng lint
+npm test -- --watch=false --browsers=ChromeHeadless
+npm run build
+```
+
+Content (text, links, images) belongs in `config/`, not in component code.
+
+## Secrets
+
+This is a public repository. Never commit tokens, keys, account IDs or personal data. Keep local values in a `.env` file (see [`.env.example`](.env.example)); git ignores it. See [SECURITY](SECURITY.md) for how to report a problem.
+
 ## Code of Conduct
 
 Please read [CODE OF CONDUCT](CODE_OF_CONDUCT.md) so that you can understand what actions will and will not be tolerated.
