@@ -22,6 +22,14 @@ export class SocialsComponent {
   socials = input<IconModel[]>([]);
   /** Renders text links ("GitHub", "LinkedIn") instead of icons. */
   plain = input(false);
+  /**
+   * Marks the links as the owner's own profiles (`rel="me"`), which lets search engines tie them to
+   * the same person. Leave it off for third-party links such as app stores.
+   */
+  ownProfiles = input(false);
+
+  /** The `rel` value shared by every link in the template. */
+  protected readonly linkRel = computed(() => (this.ownProfiles() ? 'me noopener' : 'noopener'));
 
   socialsMapped = computed(() => setLinkIcon(this.socials(), this.color()));
   socialsLabelled = computed(() =>

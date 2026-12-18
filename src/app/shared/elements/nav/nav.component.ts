@@ -3,24 +3,16 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   inject,
   input,
+  NgZone,
   signal,
 } from '@angular/core';
 import { INavItem } from '@open-profiler/models/nav-item.model';
 import { IconComponent } from '../icon/icon.component';
 
-/** Band of the viewport, in the middle, where a section counts as the one being read. */
-const ACTIVE_BAND_MARGIN = '-45% 0px -50% 0px';
-
-/** Above this scroll offset (the hero) no section counts as active. */
-const NAV_TOP_OFFSET_PX = 200;
-
-/**
- * Sticky section menu. It highlights the section currently in the middle of the viewport using an
- * `IntersectionObserver`, which only runs in the browser (never while prerendering).
- */
 @Component({
   standalone: true,
   selector: 'open-profiler-nav',
@@ -28,17 +20,47 @@ const NAV_TOP_OFFSET_PX = 200;
   imports: [IconComponent],
   host: { class: 'sticky top-0 z-30 block bg-paper/85 backdrop-blur-md' },
   templateUrl: './nav.component.html',
+  styles: `
+    .section-links {
+      --nav-item: 2rem;
+      --nav-gap: 0.25rem;
+    }
+
+    .section-indicator {
+      inset-inline-start: calc((var(--nav-item) - 1rem) / 2);
+      transform: translateX(calc(var(--active-index) * (var(--nav-item) + var(--nav-gap))));
+    }
+
+    @media (min-width: 40rem) {
+      .section-links {
+        --nav-item: 2.25rem;
+        --nav-gap: 0.375rem;
+      }
+    }
+
+    @media (min-width: 48rem) {
+      .section-links {
+        --nav-item: 2.5rem;
+        --nav-gap: 0.5rem;
+      }
+    }
+  `,
 })
 export class NavComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
+  private readonly zone = inject(NgZone);
+
   readonly items = input<INavItem[]>([]);
 
   protected readonly activeId = signal('');
+  protected readonly activeIndex = computed(() =>
+    this.items().findIndex((item) => item.id === this.activeId()),
+  );
 
   constructor() {
-    afterNextRender(() => this.observeSections());
+    afterNextRender(() => this.zone.runOutsideAngular(() => this.observeSections()));
   }
 
   private observeSections(): void {
@@ -46,17 +68,31 @@ export class NavComponent {
       .map((item) => this.document.getElementById(item.id))
       .filter((element): element is HTMLElement => element !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) this.activeId.set(visible.target.id);
-        else if ((this.document.defaultView?.scrollY ?? 0) < NAV_TOP_OFFSET_PX)
-          this.activeId.set('');
-      },
-      { rootMargin: ACTIVE_BAND_MARGIN },
-    );
+    const view = this.document.defaultView;
+    if (!view || !targets.length) return;
 
-    targets.forEach((target) => observer.observe(target));
-    this.destroyRef.onDestroy(() => observer.disconnect());
+    let frame: number | undefined;
+    const update = () => {
+      frame = undefined;
+      const readingLine = view.innerHeight * 0.32;
+      let current = '';
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top > readingLine) break;
+        current = target.id;
+      }
+      this.activeId.set(current);
+    };
+    const schedule = () => {
+      frame ??= view.requestAnimationFrame(update);
+    };
+
+    view.addEventListener('scroll', schedule, { passive: true });
+    view.addEventListener('resize', schedule);
+    this.destroyRef.onDestroy(() => {
+      view.removeEventListener('scroll', schedule);
+      view.removeEventListener('resize', schedule);
+      if (frame !== undefined) view.cancelAnimationFrame(frame);
+    });
+    update();
   }
 }

@@ -3,7 +3,7 @@
     @for (social of socialsLabelled(); track social.redirect ?? social.icon) {
       @if (social.redirect) {
         <li>
-          <a [href]="social.redirect" target="_blank" rel="noopener" class="ed-chip group">
+          <a [href]="social.redirect" target="_blank" [rel]="linkRel()" class="ed-chip group">
             {{ social.label }}
             <open-profiler-icon
               class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
@@ -19,7 +19,7 @@
     <div class="flex flex-wrap gap-2 mx-auto items-center w-full">
       @for (social of socials; track social.icon) {
         @if (social.link) {
-          <a [href]="social.redirect" target="_blank" rel="noopener" [title]="social.icon">
+          <a [href]="social.redirect" target="_blank" [rel]="linkRel()" [title]="social.icon">
             <img
               width="20"
               height="20"

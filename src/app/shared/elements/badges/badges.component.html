@@ -12,7 +12,7 @@
       <!-- Fixed-size tiles spread over the full width: the first and last column touch the content edges. -->
       <ul class="grid grid-cols-[repeat(auto-fill,4rem)] justify-between gap-x-3 gap-y-3">
         @for (tile of tiles(); track tile.label) {
-          <li class="group relative">
+          <li data-section-part class="group relative">
             <span
               class="flex size-16 items-center justify-center rounded-2xl bg-muted/10 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-primary/15 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
             >

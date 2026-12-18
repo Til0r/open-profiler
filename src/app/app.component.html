@@ -8,7 +8,7 @@
           class="peer sr-only"
           aria-label="Toggle dark mode"
           [checked]="isDarkMode()"
-          (click)="switchColorScheme()"
+          (change)="switchColorScheme($event)"
         />
         <!-- Track with a sun knob; checked, the knob slides right and turns into a moon. -->
         <span
@@ -18,20 +18,29 @@
     </open-profiler-nav>
 
     @if (openProfilerConfig.banner; as banner) {
-      <header class="ed-container flex flex-col items-start gap-6 pt-16 md:pt-24">
+      <header openProfilerMotion="hero" class="ed-container flex flex-col items-start gap-6 pt-16 md:pt-24">
         @if (banner.avatarUrl; as avatarUrl) {
-          <img
-            width="400"
-            height="500"
-            priority
-            imageErrorHandler
-            [ngSrc]="avatarUrl"
-            [alt]="banner.name + ' portrait'"
-            class="size-28 rounded-full object-cover md:size-32"
-          />
+          <div data-hero-part class="relative m-2">
+            <span
+              data-portrait-ring
+              aria-hidden="true"
+              class="pointer-events-none absolute -inset-2 rounded-full border border-primary/45 border-r-transparent"
+            >
+              <span class="absolute top-[12%] right-[10%] size-2 rounded-full bg-accent ring-4 ring-paper"></span>
+            </span>
+            <img
+              width="400"
+              height="500"
+              priority
+              imageErrorHandler
+              [ngSrc]="avatarUrl"
+              [alt]="banner.name + ' portrait'"
+              class="relative block size-28 rounded-full object-cover md:size-32"
+            />
+          </div>
         }
 
-        <div class="flex flex-col gap-1">
+        <div data-hero-part class="flex flex-col gap-1">
           @if (banner.name; as name) {
             <h1 class="text-3xl font-medium tracking-tight md:text-4xl">{{ name }}</h1>
           }
@@ -42,16 +51,21 @@
 
         @if (headlineParts(); as parts) {
           <p
-            class="max-w-xl text-xl leading-snug font-medium tracking-tight text-balance md:text-2xl"
+            data-hero-part
+            class="max-w-3xl text-2xl leading-tight font-medium tracking-tight text-balance md:text-4xl"
           >
-            {{ parts.before }}@if (parts.mark) {<mark
-                class="rounded-sm bg-primary/25 px-1 whitespace-nowrap text-inherit [box-decoration-break:clone]"
-                >{{ parts.mark }}</mark
-              >}{{ parts.after }}
+            {{ parts.before }}@if (parts.mark) {<span class="inline-block whitespace-nowrap"><mark
+                class="relative inline-block bg-transparent text-inherit"
+                >{{ parts.mark }}<span
+                  data-headline-rule
+                  aria-hidden="true"
+                  class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-accent"
+                ></span></mark
+              >{{ parts.punctuation }}</span>}{{ parts.after }}
           </p>
         }
 
-        <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-3">
+        <div data-hero-part class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-3">
           @if (openProfilerConfig.contact; as contact) {
             <a class="ed-button group" [href]="'mailto:' + contact.mail">
               Say hello
@@ -63,17 +77,18 @@
             </a>
           }
           @if (banner.socials; as socials) {
-            <open-profiler-socials [socials]="socials" [plain]="true"></open-profiler-socials>
+            <open-profiler-socials [socials]="socials" [plain]="true" [ownProfiles]="true"></open-profiler-socials>
           }
         </div>
       </header>
     }
 
     @if (openProfilerConfig.about; as about) {
-      <section class="ed-section" [id]="sections.ABOUT.id">
+      <section openProfilerMotion="section" class="ed-section" [id]="sections.ABOUT.id">
         <open-profiler-section-title [title]="sections.ABOUT.label" />
         <p
           class="hyphens-auto text-justify text-base leading-relaxed text-muted [&_strong]:font-medium [&_strong]:text-ink"
+          data-section-part
           [innerHTML]="about"
         ></p>
       </section>
@@ -81,7 +96,7 @@
 
     @if (openProfilerConfig.education; as education) {
       @if (education.length) {
-        <section class="ed-section" [id]="sections.EDUCATION.id">
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.EDUCATION.id">
           <open-profiler-section-title [title]="sections.EDUCATION.label" />
           <open-profiler-experience [experiences]="education"></open-profiler-experience>
         </section>
@@ -90,7 +105,7 @@
 
     @if (openProfilerConfig.badges; as badges) {
       @if ((badges | json) !== '{}') {
-        <section class="ed-section" [id]="sections.SKILLS.id">
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.SKILLS.id">
           <open-profiler-section-title [title]="sections.SKILLS.label" />
           <open-profiler-badges class="block" [list]="skills()"></open-profiler-badges>
         </section>
@@ -108,9 +123,9 @@
 
     @if (openProfilerConfig.projects; as projects) {
       @if (projects.length) {
-        <section class="ed-section" [id]="sections.PROJECTS.id">
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.PROJECTS.id">
           <open-profiler-section-title [title]="sections.PROJECTS.label" />
-          <div class="grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div openProfilerMotion="projects" class="grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             @for (project of projects; track project.name) {
               <open-profiler-project-card [project]="project" />
             }
@@ -120,14 +135,14 @@
     }
 
     @if (githubStats(); as stats) {
-      <section class="ed-section" [id]="sections.ACTIVITY.id">
+      <section openProfilerMotion="section" class="ed-section" [id]="sections.ACTIVITY.id">
         <open-profiler-section-title [title]="sections.ACTIVITY.label" />
         <open-profiler-github-stats [stats]="stats" />
       </section>
     }
 
     @if (openProfilerConfig.contact; as contact) {
-      <section class="ed-section" [id]="sections.CONTACT.id">
+      <section openProfilerMotion="section" class="ed-section" [id]="sections.CONTACT.id">
         <open-profiler-section-title [title]="sections.CONTACT.label" />
         <open-profiler-contact [contact]="contact" />
       </section>

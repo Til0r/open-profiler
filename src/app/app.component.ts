@@ -13,6 +13,7 @@ import { githubStatsData } from '@open-profiler/config/github-stats.config';
 import { ISection, SectionConstant } from '@open-profiler/constants/section.constant';
 import { ThemeConstant } from '@open-profiler/constants/theme.constant';
 import { ImageErrorHandlerDirective } from '@open-profiler/directives/image-error-handler.directive';
+import { PortfolioMotionDirective } from '@open-profiler/directives/portfolio-motion.directive';
 import { BadgesComponent } from '@open-profiler/elements/badges/badges.component';
 import { ContactComponent } from '@open-profiler/elements/contact/contact.component';
 import { ExperienceComponent } from '@open-profiler/elements/experience/experience.component';
@@ -36,6 +37,7 @@ import { OpenProfilerModel } from '@open-profiler/models/open-profiler.model';
     JsonPipe,
     NgOptimizedImage,
     ImageErrorHandlerDirective,
+    PortfolioMotionDirective,
     BadgesComponent,
     ContactComponent,
     ExperienceComponent,
@@ -52,6 +54,8 @@ export class AppComponent implements OnInit {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   protected readonly sections = SectionConstant;
+
+  private themeTransition?: ViewTransition;
 
   readonly isDarkMode = signal(false);
   readonly currentYear = new Date().getFullYear();
@@ -88,12 +92,15 @@ export class AppComponent implements OnInit {
 
     const highlight = headlineHighlight ?? '';
     const at = highlight ? headline.indexOf(highlight) : -1;
-    if (at < 0) return { before: headline, mark: '', after: '' };
+    if (at < 0) return { before: headline, mark: '', punctuation: '', after: '' };
 
+    const suffix = headline.slice(at + highlight.length);
+    const punctuation = suffix.match(/^[,.;:!?…]+/u)?.[0] ?? '';
     return {
       before: headline.slice(0, at),
       mark: highlight,
-      after: headline.slice(at + highlight.length),
+      punctuation,
+      after: suffix.slice(punctuation.length),
     };
   });
 
@@ -151,10 +158,51 @@ export class AppComponent implements OnInit {
     this.applyTheme(theme);
   }
 
-  protected switchColorScheme(): void {
-    const newTheme = this.isDarkMode() ? ThemeConstant.LIGHT : ThemeConstant.DARK;
+  protected switchColorScheme(event: Event): void {
+    const toggle = event.target as HTMLInputElement;
+    const newTheme = toggle.checked ? ThemeConstant.DARK : ThemeConstant.LIGHT;
+    const root = this.document.documentElement;
+    const view = this.document.defaultView;
+    const bounds = toggle.parentElement?.getBoundingClientRect();
+
     localStorage.setItem(ThemeConstant.THEME, newTheme);
-    this.applyTheme(newTheme);
+    this.themeTransition?.skipTransition();
+    this.themeTransition = undefined;
+
+    if (
+      !view ||
+      !bounds ||
+      !this.document.startViewTransition ||
+      root.classList.contains(ThemeConstant.NO_MOTION) ||
+      view.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      this.applyTheme(newTheme);
+      return;
+    }
+
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, view.innerWidth - x), Math.max(y, view.innerHeight - y));
+
+    this.setCssVariable('--theme-reveal-origin', `${x}px ${y}px`);
+    this.setCssVariable('--theme-reveal-radius', `${Math.ceil(radius)}px`);
+    root.classList.add('theme-reveal');
+
+    const transition = this.document.startViewTransition(() => {
+      if (this.themeTransition === transition) this.applyTheme(newTheme);
+    });
+    this.themeTransition = transition;
+
+    // Skipped transitions reject ready but still run their update callback.
+    void transition.ready.catch(() => {});
+    void transition.finished.finally(() => {
+      if (this.themeTransition && this.themeTransition !== transition) return;
+
+      this.themeTransition = undefined;
+      root.classList.remove('theme-reveal');
+      root.style.removeProperty('--theme-reveal-origin');
+      root.style.removeProperty('--theme-reveal-radius');
+    });
   }
 
   private applyTheme(theme: string): void {

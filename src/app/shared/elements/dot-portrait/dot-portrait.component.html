@@ -1,0 +1,20 @@
+<div class="relative">
+  <!-- The photo stays in the DOM: it is the LCP image, the crawler-visible content and the fallback. -->
+  <img
+    #photo
+    width="400"
+    height="500"
+    priority
+    imageErrorHandler
+    [alt]="alt()"
+    [ngSrc]="src()"
+    class="aspect-[4/5] w-full object-cover"
+    [class.opacity-0]="ready()"
+  />
+  <canvas
+    #canvas
+    aria-hidden="true"
+    class="absolute inset-0 size-full text-accent"
+    [class.opacity-0]="!ready()"
+  ></canvas>
+</div>

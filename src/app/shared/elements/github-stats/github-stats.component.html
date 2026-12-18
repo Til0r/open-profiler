@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-10">
   <dl class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
     @for (figure of figures(); track figure.label) {
-      <div class="flex flex-col-reverse justify-end gap-1">
+      <div data-section-part class="flex flex-col-reverse justify-end gap-1">
         <dt class="text-sm text-muted">{{ figure.label }}</dt>
         <dd class="text-3xl font-medium tracking-tight tabular-nums md:text-4xl">
           {{ figure.value }}

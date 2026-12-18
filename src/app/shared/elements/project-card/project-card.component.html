@@ -1,8 +1,9 @@
 <article class="group relative flex flex-col gap-4">
   @if (project().heroLink; as heroLink) {
     <!-- Every cover gets the same frame. The image is shown whole (`object-contain`) on a light neutral tint. -->
-    <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-muted/10">
+    <div data-project-cover class="aspect-[16/10] overflow-hidden rounded-2xl bg-muted/10">
       <img
+        data-project-image
         class="size-full object-contain"
         imageErrorHandler
         [width]="project().heroWidth ?? 800"
@@ -29,7 +30,9 @@
       }
     </h3>
 
-    <p class="hyphens-auto text-justify text-base leading-relaxed text-muted">{{ project().description }}</p>
+    <p class="hyphens-auto text-justify text-base leading-relaxed text-muted">
+      {{ project().description }}
+    </p>
 
     @if (stackLabel(); as stack) {
       <p class="text-xs text-muted">Built with {{ stack }}</p>

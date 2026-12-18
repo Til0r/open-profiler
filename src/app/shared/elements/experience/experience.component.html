@@ -1,60 +1,77 @@
 @if (experiences(); as experiences) {
-  <ol [class]="nested() ? 'mt-2 flex flex-col gap-4 border-l border-rule pl-5' : 'flex flex-col gap-12'">
-    @for (experience of experiences; track experience.title + experience.company) {
-      <li
-        [class]="nested() ? 'grid gap-1' : 'grid gap-2 md:grid-cols-[9rem_1fr] md:gap-8'"
-      >
-        @if (experience.date; as experienceDate) {
-          <p class="text-sm tabular-nums whitespace-nowrap text-muted">
-            {{ experienceDate.start | date: 'MMM yyyy' }} –
-            @if (experienceDate.end; as experienceDateEnd) {
-              {{ experienceDateEnd | date: 'MMM yyyy' }}
-            } @else {
-              Now
-            }
-            <span class="block">{{ experienceDate | duration }}</span>
-          </p>
-        }
-
-        <!-- The text block fills its column, so its right edge matches the other sections. -->
-        <div class="flex min-w-0 flex-col gap-2">
-          <div>
-            <!-- Nested entries get a dot on the vertical line, level with the title. -->
-            <h3
-              class="font-medium"
-              [class]="
-                nested()
-                  ? 'relative before:absolute before:top-[0.55em] before:-left-[1.55rem] before:size-2 before:rounded-full before:bg-primary before:content-[\'\']'
-                  : ''
-              "
-            >
-              {{ experience.title }}
-            </h3>
-            <p class="text-muted">{{ experience.company }}</p>
-          </div>
-
-          @if (experience.description; as description) {
-            <p class="hyphens-auto text-justify text-base leading-relaxed text-muted">{{ description }}</p>
-          }
-
-          @if (experience?.badges; as badges) {
-            @if (badges.length) {
-              <open-profiler-badges
-                class="block text-sm text-muted"
-                [list]="badges"
-                [plain]="true"
-              ></open-profiler-badges>
-            }
-          }
-
-          @if (experience.children; as children) {
-            <open-profiler-experience
-              [experiences]="children"
-              [nested]="true"
-            ></open-profiler-experience>
-          }
-        </div>
-      </li>
+  @let showTimeline = !nested() && experiences.length > 1;
+  <div class="timeline relative" [class.nested-timeline]="nested()" openProfilerMotion="timeline">
+    @if (showTimeline) {
+      <div aria-hidden="true" class="timeline-rail pointer-events-none absolute w-px bg-rule">
+        <span data-timeline-progress class="block h-full origin-top bg-accent"></span>
+      </div>
     }
-  </ol>
+    <ol [class]="nested() ? 'mt-3 flex flex-col' : 'flex flex-col gap-10 md:gap-14'">
+      @for (experience of experiences; track experience.title + experience.company) {
+        <li
+          [class.timeline-entry]="showTimeline"
+          [class]="
+            nested()
+              ? 'nested-entry grid gap-2 py-4 first:pt-0 last:pb-0'
+              : showTimeline
+                ? ''
+                : 'grid gap-2 md:grid-cols-[9rem_1fr] md:gap-8'
+          "
+        >
+          @if (experience.date; as experienceDate) {
+            <p class="timeline-date text-sm tabular-nums text-muted">
+              <span class="block font-medium text-ink">
+                {{ experienceDate.start | date: 'MMM yyyy' }} –
+                @if (experienceDate.end; as experienceDateEnd) {
+                  {{ experienceDateEnd | date: 'MMM yyyy' }}
+                } @else {
+                  Now
+                }
+              </span>
+              <span class="block text-xs">{{ experienceDate | duration }}</span>
+            </p>
+          }
+
+          <!-- The text block fills its column, so its right edge matches the other sections. -->
+          <div class="timeline-content flex min-w-0 flex-col gap-2">
+            <div>
+              <h3
+                class="font-medium"
+                [class.text-lg]="showTimeline"
+                [class.leading-tight]="showTimeline"
+              >
+                {{ experience.title }}
+              </h3>
+              <p class="text-muted" [class.mt-1]="showTimeline" [class.text-sm]="showTimeline">
+                {{ experience.company }}
+              </p>
+            </div>
+
+            @if (experience.description; as description) {
+              <p class="text-base leading-relaxed text-muted">
+                {{ description }}
+              </p>
+            }
+
+            @if (experience?.badges; as badges) {
+              @if (badges.length) {
+                <open-profiler-badges
+                  class="block text-sm text-muted"
+                  [list]="badges"
+                  [plain]="true"
+                ></open-profiler-badges>
+              }
+            }
+
+            @if (experience.children; as children) {
+              <open-profiler-experience
+                [experiences]="children"
+                [nested]="true"
+              ></open-profiler-experience>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
 }

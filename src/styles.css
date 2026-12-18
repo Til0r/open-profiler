@@ -8,6 +8,8 @@
  * the remaining tones are fixed, warm neutrals tuned for contrast on both backgrounds.
  */
 :root {
+  /* Native scrollbars and form controls follow the page theme, not the OS one. */
+  color-scheme: light;
   --paper: var(--light, #ffffff);
   --ink: #0a0a0b;
   --muted: #6b6b73;
@@ -19,6 +21,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --paper: var(--dark, #0a0a0b);
   --ink: #f2f2f3;
   --muted: #9a9aa3;
@@ -29,7 +32,7 @@
 }
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: var(--paper);
   --color-ink: var(--ink);
@@ -130,4 +133,35 @@
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
+}
+
+.theme-reveal::view-transition {
+  pointer-events: none;
+}
+
+.theme-reveal::view-transition-group(root),
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  animation: none;
+}
+
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-reveal::view-transition-new(root) {
+    animation: reveal-theme 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+@keyframes reveal-theme {
+  from {
+    clip-path: circle(0 at var(--theme-reveal-origin));
+  }
+
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin));
+  }
 }
