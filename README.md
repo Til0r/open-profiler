@@ -22,7 +22,9 @@ Open Profiler is a portfolio template built with Angular. You fork it, edit one 
 
 - **One configuration file.** Name, bio, experience, skills, projects and contact details all live in [`config/open-profiler.config.json`](./config/open-profiler.config.json). Sections you leave empty disappear.
 - **GitHub activity.** The page shows your contributions for the last year, your repositories, stars and main languages. A build step downloads the numbers, so visitors never call GitHub.
+- **A hero with character.** On desktop the portrait is drawn as a grid of dots that part around the cursor and spring back. Touch devices, reduced-motion settings and small screens get the plain photo.
 - **Light and dark themes.** The switch remembers the visitor's choice, and your primary color adapts to both.
+- **Gentle motion.** Sections and project covers ease in as you scroll, powered by [anime.js](https://animejs.com). Set `animations` to `false` to turn it all off. The page already skips motion for visitors who ask for reduced motion.
 - **Search and AI visibility.** Static prerendering, canonical and social meta tags, JSON-LD for the person and their projects, `robots.txt`, a sitemap and an `llms.txt` file.
 - **Fast and accessible.** Lighthouse scores 100 on performance, accessibility, best practices and SEO, on mobile and desktop.
 
@@ -56,10 +58,11 @@ The app runs at `http://localhost:4200`. Edit the config, save, and the page rel
 | `contact` | Email address and the closing message |
 | `color` | Primary color and optional theme backgrounds |
 | `github` | Your user name for the activity section |
+| `animations` | `false` switches off every animation and transition |
 
 ## GitHub activity
 
-`npm run stats` downloads your public numbers and writes them to `config/github-stats.json`. It also runs before every `npm run build`. If GitHub is unreachable, the script keeps the previous file and the build continues. The contribution calendar comes from [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de), because GitHub's REST API does not expose it without a token.
+`npm run stats` downloads your public numbers and writes them to `config/github-stats.json`. It also runs before every `npm run build`, and a [scheduled workflow](./.github/workflows/stats.yml) refreshes the file every day. If GitHub is unreachable, the script keeps the previous file and the build continues. The contribution calendar comes from [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de), because GitHub's REST API does not expose it without a token.
 
 ## Build and deploy
 
@@ -67,7 +70,11 @@ The app runs at `http://localhost:4200`. Edit the config, save, and the page rel
 npm run build
 ```
 
-The static site lands in `dist/open-profiler/browser`. Upload that folder to any static host, such as Netlify, Cloudflare Pages or GitHub Pages. If you push a tag, the [release workflow](./.github/workflows/release.yml) builds the project and attaches the archive to a GitHub release.
+The static site lands in `dist/open-profiler/browser`. Upload that folder to any static host, such as Netlify, Cloudflare or GitHub Pages.
+
+For Cloudflare there is a ready-made path: copy [`.env.example`](./.env.example) to `.env` and set `CLOUDFLARE_ACCOUNT_ID` (git ignores `.env`, so the ID never reaches the repository), edit the worker name and route in [`cloudflare.config.ts`](./cloudflare.config.ts), then run `npm run deploy:cloudflare`. In GitHub Actions, store the same value as a repository secret. It builds the site, wraps the output for Cloudflare and deploys it.
+
+If you push a tag, the [release workflow](./.github/workflows/release.yml) builds the project and attaches the archive to a GitHub release.
 
 ## Scripts
 
@@ -76,12 +83,14 @@ The static site lands in `dist/open-profiler/browser`. Upload that folder to any
 | `npm start` | Development server with reload |
 | `npm run build` | Production build with prerendering |
 | `npm run stats` | Refreshes the GitHub numbers |
+| `npm run build:cloudflare` | Production build, then packages it for Cloudflare |
+| `npm run deploy:cloudflare` | Builds and deploys to Cloudflare |
 | `npm test` | Unit tests |
 | `npx ng lint` | Linting |
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request.
+Contributions are welcome. Read [CONTRIBUTING](./CONTRIBUTING.md) before you open a pull request. Every pull request runs lint, tests and a build. To report a vulnerability, see [SECURITY](./SECURITY.md).
 
 ## License
 
