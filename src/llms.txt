@@ -2,7 +2,7 @@
 
 > Software Engineer and Co-Founder of Infofusion AI, based in Milan. Builds web applications with Angular and TypeScript, and AI-powered products.
 
-Personal site: https://antoniosantangelo.it/
+Personal site: https://antoniosantangelo.it/ (English), https://antoniosantangelo.it/it/ (Italian)
 
 ## Profiles
 
