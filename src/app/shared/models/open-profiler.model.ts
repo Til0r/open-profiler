@@ -12,6 +12,8 @@ export interface OpenProfilerModel {
   /** When set, the page shows a GitHub activity section (numbers come from `scripts/github-stats.mjs`). */
   github?: GithubModel;
   about: string;
+  /** A line to remember you by, shown under the bio as a quotation. */
+  motto?: string;
   banner: BannerModel;
   badges: BadgesModel;
   contact: ContactModel;

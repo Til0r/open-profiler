@@ -33,13 +33,14 @@
     ],
     "avatarUrl": "./assets/avatar.webp"
   },
-  "about": "I’m Antonio Santangelo, a software engineer based in Milan, Italy, and co-founder of <strong><a class=\"ed-link\" href=\"https://www.infofusionai.com/\">Infofusion AI</a></strong>. I build web applications with Angular and TypeScript. At Infofusion AI, I work on AI agents that automate document-heavy workflows in regulated industries. I've led frontend architecture on large enterprise platforms, including a Module Federation setup that unified 15 apps, and shipped products on my own: a mobile app with live data from 450+ emergency rooms, VS Code extensions and open source tools. <br /><br /> I like taking an idea from concept to launch. <br/>My motto is <em><b>Code until inspiration runs dry.</b></em>",
+  "about": "I'm Antonio Santangelo, a software engineer based in Milan, Italy, and co-founder of <strong><a class=\"ed-link\" href=\"https://www.infofusionai.com/\">Infofusion AI</a></strong>. I build web applications with Angular and TypeScript. At Infofusion AI, I work on AI agents that automate document-heavy workflows in regulated industries. I've led frontend architecture on large enterprise platforms, including a Module Federation setup that unified 15 apps, and shipped products on my own: a mobile app with live data from 450+ emergency rooms, VS Code extensions and open source tools. <br /><br /> I like taking an idea from concept to launch.",
+  "motto": "Code until inspiration runs dry.",
   "experiences": [
     {
       "title": "Co-founder & Frontend Engineer",
       "company": "Infofusion AI",
       "date": {
-        "start": "2025-07-01"
+        "start": "2026-05-01"
       },
       "badges": [
         {
@@ -181,7 +182,7 @@
         },
         {
           "label": "Java",
-          "icon": "openjdk"
+          "icon": "java"
         }
       ],
       "children": [
@@ -238,7 +239,7 @@
             },
             {
               "label": "Java",
-              "icon": "openjdk"
+              "icon": "java"
             },
             {
               "label": "HTML",
@@ -249,7 +250,7 @@
               "icon": "html5"
             }
           ],
-          "description": "Developed AEM sites for prominent clients such as BNL and PRADA."
+          "description": "Developed AEM sites for clients such as BNL and PRADA."
         },
         {
           "title": "Consultant Angular Developer",
@@ -505,6 +506,10 @@
       {
         "label": "Webpack",
         "icon": "webpack"
+      },
+      {
+        "label": "Vue.js",
+        "icon": "vuedotjs"
       }
     ],
     "AI & Backend": [
@@ -534,7 +539,7 @@
       },
       {
         "label": "Java",
-        "icon": "openjdk"
+        "icon": "java"
       }
     ],
     "Tools & Web3": [
@@ -547,6 +552,14 @@
         "icon": "kubernetes"
       },
       {
+        "label": "Git",
+        "icon": "git"
+      },
+      {
+        "label": "GitHub",
+        "icon": "github"
+      },
+      {
         "label": "Swift",
         "icon": "swift"
       },
@@ -555,12 +568,20 @@
         "icon": "npm"
       },
       {
+        "label": "Chrome Extensions",
+        "icon": "googlechrome"
+      },
+      {
         "label": "Web3.js",
         "icon": "web3.js"
       },
       {
         "label": "Solidity",
         "icon": "solidity"
+      },
+      {
+        "label": "Ethereum",
+        "icon": "ethereum"
       }
     ]
   }
