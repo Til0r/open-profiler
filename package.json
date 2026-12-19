@@ -1,6 +1,6 @@
 {
   "name": "open-profiler",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "A portfolio template for Angular, configured with one JSON file. Prerendered, with light and dark themes, GitHub activity and built-in SEO.",
   "keywords": [
     "angular",
