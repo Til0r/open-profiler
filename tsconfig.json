@@ -43,6 +43,9 @@
       "@open-profiler/directives/*": [
         "./src/app/shared/directives/*"
       ],
+      "@open-profiler/services/*": [
+        "./src/app/shared/services/*"
+      ],
       "@open-profiler/pipes/*": [
         "./src/app/shared/pipes/*"
       ],
