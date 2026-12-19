@@ -1,6 +1,6 @@
 # Contributing to Open Profiler
 
-First off, thanks for taking the time to contribute! ❤️
+Thanks for contributing.
 
 > And if you like the project, but just don't have time to contribute, that's fine. There are other easy ways to support the project and show your appreciation, which we would also be very happy about:
 >

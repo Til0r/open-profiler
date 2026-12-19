@@ -29,7 +29,7 @@ Each entry has `title`, `company`, `date`, and optionally `description`, `badges
 
 Skills are grouped, and the groups are merged into one set of logo tiles. Each skill is `{ "label": "Angular", "icon": "angular" }`.
 
-Logos are single-color SVG files stored in `src/assets/skills`, named after the icon in lowercase. A dot becomes `dot`, so `web3.js` looks for `web3dotjs.svg`. You can take logos from [Simple Icons](https://simpleicons.org). A skill without a file shows an empty tile, so add the logo or remove the skill. Skills listed inside an experience entry show only their label.
+Logos are single-color SVG files stored in `src/assets/skills`, named after the icon in lowercase. A dot becomes `dot`, so `web3.js` looks for `web3dotjs.svg`. You can take logos from [Simple Icons](https://simpleicons.org), which no longer has some brands (Java, VS Code and AWS among them); [Devicon](https://devicon.dev) (MIT) has them, and the Java logo here comes from there. A skill without a file shows an empty tile, so add the logo or remove the skill. Skills listed inside an experience entry show only their label.
 
 ### `projects`
 
@@ -45,6 +45,12 @@ Logos are single-color SVG files stored in `src/assets/skills`, named after the 
 
 `{ "username": "your-user" }` enables the activity section. Run `npm run stats` to download your numbers into `config/github-stats.json`.
 
+The same user name drives the **Contributions** section (repositories you do not own where your pull requests were merged). Add `"contributions": { "limit": 4 }` to show fewer than the default 6, or `"contributions": false` to hide the section. To keep specific repositories out, list them in `config/contributions.hidden.txt`: one `owner/name` or `owner` per line, `#` for comments.
+
+### Languages
+
+`config/open-profiler.config.json` is the English page (`/`) and `config/open-profiler.config.it.json` the Italian one (`/it/`). Keep the same structure and translate only the texts; a test fails if dates, links or icons differ. `config/seo.config.it.json` holds the Italian title and description.
+
 ### `color`
 
 `primary` is your brand color. `light.background` and `dark.background` override the page backgrounds and are optional.
@@ -55,4 +61,4 @@ Set to `false` to switch off every transition.
 
 ## Before you publish
 
-Update [`config/seo.config.json`](../../../../config/seo.config.json), `src/llms.txt`, `src/sitemap.xml` and `src/robots.txt` with your own domain, and replace `src/assets/og-image.png` with your own 1200 × 630 image.
+Update [`config/seo.config.json`](../../../../config/seo.config.json), `src/llms.txt`, `src/sitemap.xml` and `src/robots.txt` with your own domain, and replace `src/assets/og-image.jpg` with your own image (1.91:1, under 300 KB, for example 1800 × 945).

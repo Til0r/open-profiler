@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Open Profiler is an open-source Angular 21+ portfolio/personal profile template (v1.3.1). It's a single-page application designed to be forked and customized via JSON configuration files. Users showcase their skills, experience, projects, and contact info without modifying code.
+Open Profiler is an open-source Angular 22+ portfolio/personal profile template (v1.6.0). It's a single-page site, published in English (`/`) and Italian (`/it/`), designed to be forked and customized via JSON configuration files. Users showcase their skills, experience, projects, and contact info without modifying code.
 
 **Repository**: https://github.com/Til0r/open-profiler
 
@@ -38,7 +38,7 @@ npx prettier --write "src/**/*.{ts,json,scss,md}"
 - **Signals-based State**: Uses Angular Signals (`input()`, `signal()`, `computed()`) for component state
 - **No Global State Management**: No NgRx or other store — data flows from JSON config via signals
 - **OnPush Change Detection**: Components use `ChangeDetectionStrategy.OnPush`
-- **Single Page**: No routing (`app.routes.ts` is empty) — all sections render on one page
+- **One page per language**: `app.routes.ts` has `''` (English), `it` (Italian) and `404`/`**` (not found). `AppComponent` is only the shell with the `<router-outlet>`; the portfolio is `PageComponent` in `src/app/pages/page/`. A language route provides `UI_LOCALE` and `LOCALE_ID`, so every component reads the same language through `injectUiStrings()`
 - **Template Control Flow**: Uses `@if`, `@for`, `@else` syntax (Angular 17+)
 - **Configuration-Driven**: All portfolio content defined in `config/open-profiler.config.json`
 
@@ -46,7 +46,8 @@ npx prettier --write "src/**/*.{ts,json,scss,md}"
 
 ```
 src/app/
-├── app.component.ts            # Root component — loads config, sets theme
+├── app.component.ts            # Shell: sets the theme once and hosts the router outlet
+├── pages/                      # Routed pages: `page/` (the portfolio) and `not-found/`
 ├── app.config.ts               # Angular bootstrap configuration
 ├── app.routes.ts               # Empty (no routing)
 ├── shared/

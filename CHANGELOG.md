@@ -2,6 +2,84 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 1.6.0 (2026-12-19)
+
+
+### Features
+
+* **i18n:** Added an Italian version at `/it/`, prerendered with its own title, description, canonical address, `og:locale`, structured data and `hreflang` links, plus a language switch next to the theme switch. Interface texts live in one typed dictionary and the content in `config/open-profiler.config.it.json`
+* **contributions:** Added a Contributions section that lists the repositories you do not own where your pull requests were merged, found on GitHub at build time. `config/contributions.hidden.txt` keeps repositories out of the page and out of the repository, and the script logs what it found and what it hid. Each row shows the owner's GitHub picture, saved in `src/assets/contributions` at build time so visitors never load it from GitHub, and repository descriptions are cleaned of emoji, `:shortcodes:` and colons
+* **about:** The motto is a `motto` field in the config, shown under the bio as a large, colorless quotation without borders, with its own label, instead of a bold italic sentence inside the bio text
+* **hero:** From the `md` breakpoint up the portrait moves to the right of the text and grows from 128 to 224 px (288 px on `lg`), so the hero uses its full width. On phones nothing changes
+* **skills:** Added Vue.js, Git, GitHub, Chrome Extensions and Ethereum, with their logos, in both languages, and a test that every skill has its logo file. Java now uses the Java cup from [Devicon](https://devicon.dev) (MIT) instead of the OpenJDK mascot
+* **404:** Added a "not found" page as a normal Angular route, prerendered and published as `404.html`, and set Cloudflare to serve it
+* **security:** Generate `/.well-known/security.txt` from `contact.mail` at build time, with an `Expires` date a year ahead
+* **console:** Added an easter egg in the browser console, with the hidden commands `hireMe()`, `skills()`, `projects()` and `coffee()`, all read from the config
+* **github-stats:** The browser now fetches fresh GitHub numbers after the page loads and keeps them for six hours. The page still ships with the numbers from the last build, which stay if the request fails
+* **headers:** Added a `_headers` file with long-lived caching for hashed assets, security headers and a Content-Security-Policy whose script hashes are generated at build time
+* **a11y:** Added a skip link, moved the navigation and footer outside `<main>`, and announced the links that open in a new tab
+* **assets:** Redrew the project cover icons with one size, position and shadow, and centered the System Versions and Version Wizard covers
+* **assets:** Redesigned the social preview image (light, wide-column grid, 1800×945, JPEG) so it stays sharp on high-density screens, and rebuilt the GitHub social preview banner in light mode, without the icon and with a wide-column grid
+* **seo:** Added `twitter:image:alt` and `og:image:type`
+
+
+### Bug Fixes
+
+* **a11y:** The language switch shows the language name, so its accessible name matches its visible text
+* **avatar:** Declared the portrait as 400×400, which is its real size, to stop the `NG02952` warning from `NgOptimizedImage`
+* **husky:** Removed the deprecated lines from the pre-commit hook and switched `prepare` to `husky`
+
+
+### Build System
+
+* **deps:** Updated Angular to 22.3.4 (CLI and SSR to 22.3.2), anime.js to 5.1 and the remaining compatible packages. Jasmine 7 stays out because it breaks karma-jasmine
+* **ci:** Added a test step for the build scripts to the CI workflow, and made the specs independent of their random order
+* **stats:** The GitHub scripts skip the download when their file was refreshed today, so a few builds in a row no longer use up GitHub's hourly limit (`npm run stats:force` overrides), and `github-contributions` keeps the previous details of a repository when a lookup fails
+* **seo:** The Content-Security-Policy script now reads every HTML page of the build, and the sitemap links the two languages with `xhtml:link` alternates
+
+
+### Tests
+
+* Added specs for the console easter egg, the GitHub numbers (calculation, service and the swap in `AppComponent`) and `scripts/csp-headers.mjs`
+
+
+### Documentation
+
+* Rewrote the GitHub activity section of the README for the browser refresh, and trimmed boilerplate from CONTRIBUTING
+
+## 1.5.0 (2026-12-18)
+
+
+### Features
+
+* **ssr:** Prerender the page statically with hydration ([2b7b756](https://github.com/Til0r/open-profiler/commit/2b7b756fc728c66b5d40a123cc332802cd0dbf67))
+* **github-stats:** Added a contribution heatmap and language stats ([397f1e4](https://github.com/Til0r/open-profiler/commit/397f1e4c56549b0bd15ecb5a8cb82a68130922ac))
+* **ui:** Redesigned the page with a clean registry layout ([4ba5eac](https://github.com/Til0r/open-profiler/commit/4ba5eac98d02b4fdb4ed4ab011c31f4643de3a2d))
+* **ui:** Added a dot portrait, local time and scroll motion ([ecb1854](https://github.com/Til0r/open-profiler/commit/ecb185424bb83e436af17582c7997b47875cc8b4))
+* **content:** Updated the profile, projects and covers from the CV ([012540a](https://github.com/Til0r/open-profiler/commit/012540a6783b918fce9fea9663c71aad50c683b3))
+* **seo:** Added structured data, `llms.txt`, `robots.txt` and a sitemap ([7719b2d](https://github.com/Til0r/open-profiler/commit/7719b2dfd9804089acd4f85ac89b898f3ae55464))
+* **seo:** Updated the title, description and structured metadata ([4331906](https://github.com/Til0r/open-profiler/commit/4331906218fa286786aaf066a568050a60e0d92f))
+* **brand:** Added the logo, favicons and social image ([e42893b](https://github.com/Til0r/open-profiler/commit/e42893b0f4e3ecb217d12c896a353f3ecfe218bd))
+* **assets:** Redesigned the project covers ([3c7ce7d](https://github.com/Til0r/open-profiler/commit/3c7ce7d4d4411d8e4221acba1d5f129a8491672c))
+
+
+### Build System
+
+* Upgraded to Angular 22 and pinned the toolchain versions ([2e2c1f3](https://github.com/Til0r/open-profiler/commit/2e2c1f39bdb8c7f5fc19b42076fa808ec0cdc644))
+* Added the Cloudflare deploy and the sitemap `lastmod` script ([f19b803](https://github.com/Til0r/open-profiler/commit/f19b8037c14bcc2e7347e230d2eac172f0864849))
+
+
+### Continuous Integration
+
+* Added pull request checks and a daily GitHub stats refresh ([10280de](https://github.com/Til0r/open-profiler/commit/10280de2a299ebf279e9528f4aca432f8c61a3d5))
+* Added a manual Cloudflare deploy behind a `production` environment ([87eb7a2](https://github.com/Til0r/open-profiler/commit/87eb7a2cebb2c3e2e18e9e456b35febab8a639aa))
+
+
+### Documentation
+
+* Rewrote the README and the configuration guide ([512b214](https://github.com/Til0r/open-profiler/commit/512b214c1a295dea409baaf5cc2bef0b2f66a4b5))
+* Added a security policy, issue templates and a pull request template ([505f797](https://github.com/Til0r/open-profiler/commit/505f7974ab3db5d9fbb2eacdf3acb7b23bfae060))
+
 ## 1.0.0 (2024-01-30)
 
 
