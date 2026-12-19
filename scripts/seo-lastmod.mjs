@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const CONTENT_PATHS = ['config', 'src/app', 'src/index.html', ':(exclude)config/github-stats.json'];
+const CONTENT_PATHS = ['config', 'src/app', 'src/index.html', ':(exclude)config/github-stats.json', ':(exclude)config/github-contributions.json'];
 const TARGETS = [
   {
     file: new URL('../src/sitemap.xml', import.meta.url),

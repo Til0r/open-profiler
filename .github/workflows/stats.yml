@@ -21,16 +21,18 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Download the numbers
-        run: node scripts/github-stats.mjs
+        run: npm run stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit if they changed
         run: |
-          if git diff --quiet -- config/github-stats.json; then
+          if git diff --quiet -- config/github-stats.json config/github-contributions.json; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/github-stats.json
+          git add config/github-stats.json config/github-contributions.json
           git commit -m "chore(stats): refresh GitHub numbers"
           git push

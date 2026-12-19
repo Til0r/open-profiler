@@ -1,0 +1,72 @@
+{
+  "username": "Til0r",
+  "updatedAt": "2026-12-19",
+  "repos": [
+    {
+      "repo": "anonbeat1/overheard",
+      "url": "https://github.com/anonbeat1/overheard",
+      "avatar": "./assets/contributions/anonbeat1.jpg",
+      "description": "Mac menu bar meeting recorder. Records calls without bots, transcribes (cloud or on-device), and makes your meetings searchable from Claude via MCP.",
+      "stars": 9,
+      "language": "Swift",
+      "mergedPrs": 8,
+      "prsUrl": "https://github.com/anonbeat1/overheard/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2026-12-14"
+    },
+    {
+      "repo": "italia-opensource/awesome-italia-opensource",
+      "url": "https://github.com/italia-opensource/awesome-italia-opensource",
+      "avatar": "./assets/contributions/italia-opensource.png",
+      "description": "Italian Open-Source is the first platform dedicated to Italian open-source world.",
+      "stars": 340,
+      "language": "Python",
+      "mergedPrs": 2,
+      "prsUrl": "https://github.com/italia-opensource/awesome-italia-opensource/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2024-01-31"
+    },
+    {
+      "repo": "YouBotTeam/youbotteam.github.io",
+      "url": "https://github.com/YouBotTeam/youbotteam.github.io",
+      "avatar": "./assets/contributions/youbotteam.png",
+      "description": "Our demo web site.",
+      "stars": 0,
+      "language": "JavaScript",
+      "mergedPrs": 2,
+      "prsUrl": "https://github.com/YouBotTeam/youbotteam.github.io/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2022-03-02"
+    },
+    {
+      "repo": "angular/angular",
+      "url": "https://github.com/angular/angular",
+      "avatar": "./assets/contributions/angular.png",
+      "description": "Deliver web apps with confidence.",
+      "stars": 101616,
+      "language": "TypeScript",
+      "mergedPrs": 1,
+      "prsUrl": "https://github.com/angular/angular/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2025-12-01"
+    },
+    {
+      "repo": "Gathin23/cleanyourtv",
+      "url": "https://github.com/Gathin23/cleanyourtv",
+      "avatar": "./assets/contributions/gathin23.jpg",
+      "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
+      "stars": 65457,
+      "language": "Python",
+      "mergedPrs": 1,
+      "prsUrl": "https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2026-11-05"
+    },
+    {
+      "repo": "envoy1084/awesome-badges",
+      "url": "https://github.com/envoy1084/awesome-badges",
+      "avatar": "./assets/contributions/envoy1084.png",
+      "description": "A curated list of GitHub badges for your next project.",
+      "stars": 1538,
+      "language": null,
+      "mergedPrs": 1,
+      "prsUrl": "https://github.com/envoy1084/awesome-badges/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
+      "lastMergedAt": "2025-09-03"
+    }
+  ]
+}

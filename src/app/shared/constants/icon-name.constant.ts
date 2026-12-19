@@ -6,6 +6,7 @@ export enum EIconName {
   Code = 'code',
   Briefcase = 'briefcase',
   Layers = 'layers',
+  GitPullRequest = 'git-pull-request',
   Activity = 'activity',
   Mail = 'mail',
 }

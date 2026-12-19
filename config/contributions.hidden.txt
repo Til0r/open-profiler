@@ -1,0 +1,10 @@
+# Repositories that must not appear in the Contributions section.
+#
+# One entry per line: `owner/name` hides a repository, `owner` hides everything from that owner.
+# Blank lines and anything after a `#` are ignored; matching ignores case.
+#
+# `npm run stats` (and every build) leaves these out before writing config/github-contributions.json,
+# so a hidden name never reaches the repository or the published page.
+
+# Hidden on request
+daniele21/portfolio_analysis

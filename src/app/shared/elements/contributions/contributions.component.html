@@ -1,0 +1,53 @@
+<ul class="flex flex-col">
+  @for (row of rows(); track row.repo) {
+    <li data-section-part class="py-6 first:pt-0 last:pb-0">
+      <div class="flex min-w-0 gap-4">
+        <!-- The picture says whose repository it is; the name next to it already says so in words. -->
+        @if (row.avatar; as avatar) {
+          <img
+            imageErrorHandler
+            [ngSrc]="avatar"
+            width="40"
+            height="40"
+            alt=""
+            class="mt-0.5 size-10 shrink-0 rounded-full bg-muted/10 object-cover"
+          />
+        } @else {
+          <span
+            aria-hidden="true"
+            class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-muted/10 text-sm font-medium text-muted"
+            >{{ row.initial }}</span
+          >
+        }
+        <div class="flex min-w-0 flex-col gap-1">
+          <h3 class="font-medium">
+            <a [href]="row.url" target="_blank" rel="noopener" class="ed-link break-words"
+              >{{ row.repo }}<span class="sr-only"> {{ ui.opensInNewTab }}</span></a
+            >
+          </h3>
+          @if (row.description) {
+            <p class="text-base leading-relaxed text-muted">{{ row.description }}</p>
+          }
+          <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+            <a
+              [href]="row.prsUrl"
+              target="_blank"
+              rel="noopener"
+              class="group inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+            >
+              {{ row.prsLabel }}<span class="sr-only"> {{ ui.opensInNewTab }}</span>
+              <open-profiler-icon
+                class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                [name]="icons.ArrowUpRight"
+              />
+            </a>
+            @if (row.meta) {
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">{{ row.meta }}</span>
+            }
+          </p>
+        </div>
+      </div>
+    </li>
+  }
+</ul>

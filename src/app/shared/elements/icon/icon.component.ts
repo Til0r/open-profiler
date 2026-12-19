@@ -12,6 +12,7 @@ const ICON_MASK: Readonly<Record<EIconName, string>> = {
   [EIconName.Code]: "mask-[url('/assets/icons/code.svg')]",
   [EIconName.Briefcase]: "mask-[url('/assets/icons/briefcase.svg')]",
   [EIconName.Layers]: "mask-[url('/assets/icons/layers.svg')]",
+  [EIconName.GitPullRequest]: "mask-[url('/assets/icons/git-pull-request.svg')]",
   [EIconName.Activity]: "mask-[url('/assets/icons/activity.svg')]",
   [EIconName.Mail]: "mask-[url('/assets/icons/mail.svg')]",
 };
