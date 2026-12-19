@@ -34,6 +34,7 @@
               "src/robots.txt",
               "src/sitemap.xml",
               "src/llms.txt",
+              "src/_headers",
               "src/assets"
             ],
             "styles": [

@@ -19,6 +19,8 @@ export default defineConfig({
     name: 'antoniosantangelo-portfolio',
     compatibilityDate: '2026-09-23',
     workersDev: true,
+    // Serve `404.html` for unknown paths; without it Cloudflare answers with an empty 404.
+    assets: { notFoundHandling: '404-page' },
     triggers: [triggers.fetch({ pattern: 'antoniosantangelo.it/*', zone: 'antoniosantangelo.it' })],
   },
 });

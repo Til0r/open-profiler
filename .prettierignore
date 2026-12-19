@@ -6,3 +6,5 @@ package-lock.json
 e2e/**
 karma.conf.js
 commitlint.config.js
+# Angular templates are whitespace-sensitive: reflowing them adds spaces (for example before a comma).
+src/**/*.html

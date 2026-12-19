@@ -1,0 +1,28 @@
+# Response headers for the static assets (Cloudflare Workers static assets / Pages format).
+# The Content-Security-Policy below is the base policy. After the build, scripts/csp-headers.mjs adds
+# `script-src` with the hash of every inline script in the prerendered HTML (Angular's `autoCsp`
+# cannot be combined with prerendering).
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# The build hashes these file names, so they can be cached for a year.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts are versioned by file name.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images keep their file name when they change, so revalidate daily.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
