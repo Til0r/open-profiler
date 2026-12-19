@@ -1,0 +1,227 @@
+@if (openProfilerConfig(); as openProfilerConfig) {
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
+    >{{ ui.skipToContent }}</a
+  >
+  <div>
+    <open-profiler-nav [items]="navItems()">
+      <div class="flex shrink-0 items-center gap-3">
+        <a
+          class="ed-chip"
+          [href]="otherLocale.path"
+          [attr.hreflang]="otherLocale.htmlLang"
+          [attr.lang]="otherLocale.htmlLang"
+          >{{ otherLocale.nativeName }}</a
+        >
+        <label
+          class="relative inline-block h-7 w-12 shrink-0 cursor-pointer sm:h-8 sm:w-14"
+          [attr.aria-label]="ui.toggleDarkMode"
+        >
+          <input
+            type="checkbox"
+            role="switch"
+            class="peer sr-only"
+            [attr.aria-label]="ui.toggleDarkMode"
+            [checked]="isDarkMode()"
+            (change)="switchColorScheme($event)"
+          />
+          <!-- Track with a sun knob; checked, the knob slides right and turns into a moon. -->
+          <span
+            class="absolute inset-0 rounded-2xl bg-muted/10 transition-colors duration-[400ms] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent motion-reduce:transition-none before:absolute before:top-1/2 before:left-[0.3rem] before:size-[1.4rem] before:-translate-y-1/2 before:rounded-2xl before:bg-[linear-gradient(40deg,#ff0080,#ff8c00_70%)] before:transition-all before:duration-[400ms] before:content-[''] peer-checked:before:left-[calc(100%-1.7rem)] peer-checked:before:bg-none peer-checked:before:bg-paper peer-checked:before:shadow-[inset_-3px_-2px_5px_-2px_#8983f7,inset_-10px_-4px_0_0_#a3dafb] motion-reduce:before:transition-none"
+          ></span>
+        </label>
+      </div>
+    </open-profiler-nav>
+
+    <main id="main" tabindex="-1" class="focus:outline-none">
+      @if (openProfilerConfig.banner; as banner) {
+        <header
+          openProfilerMotion="hero"
+          class="ed-container pt-16 md:pt-24"
+        >
+          <!-- From md up the portrait moves to the right and grows, so the hero fills its width. -->
+          <div
+            class="flex flex-col items-start gap-6 md:flex-row-reverse md:items-center md:justify-between md:gap-12"
+          >
+          @if (banner.avatarUrl; as avatarUrl) {
+            <div data-hero-part class="relative m-2 shrink-0">
+              <span
+                data-portrait-ring
+                aria-hidden="true"
+                class="pointer-events-none absolute -inset-2 rounded-full border border-primary/45 border-r-transparent"
+              >
+                <span
+                  class="absolute top-[12%] right-[10%] size-2 rounded-full bg-accent ring-4 ring-paper"
+                ></span>
+              </span>
+              <img
+                width="400"
+                height="400"
+                priority
+                imageErrorHandler
+                [ngSrc]="avatarUrl"
+                [alt]="portraitAlt()"
+                class="relative block size-28 rounded-full object-cover md:size-56 lg:size-72"
+              />
+            </div>
+          }
+
+          <div class="flex min-w-0 flex-1 flex-col items-start gap-6">
+          <div data-hero-part class="flex flex-col gap-1">
+            @if (banner.name; as name) {
+              <h1 class="text-3xl font-medium tracking-tight md:text-4xl">{{ name }}</h1>
+            }
+            @if (banner.role; as role) {
+              <p class="text-muted">{{ role }}@if (banner.city; as city) {, {{ city }}}</p>
+            }
+          </div>
+
+          @if (headlineParts(); as parts) {
+            <p
+              data-hero-part
+              class="max-w-3xl text-2xl leading-tight font-medium tracking-tight text-balance md:text-4xl"
+            >
+              {{ parts.before }}@if (parts.mark) {<span class="inline-block whitespace-nowrap"><span
+                  class="relative inline-block"
+                  >{{ parts.mark }}<span
+                    data-headline-rule
+                    aria-hidden="true"
+                    class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-accent"
+                  ></span></span
+                >{{ parts.punctuation }}</span>}{{ parts.after }}
+            </p>
+          }
+
+          <div data-hero-part class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-3">
+            @if (openProfilerConfig.contact; as contact) {
+              <a class="ed-button group" [href]="'mailto:' + contact.mail">
+                {{ ui.sayHello }}
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  >→</span
+                >
+              </a>
+            }
+            @if (banner.socials; as socials) {
+              <open-profiler-socials
+                [socials]="socials"
+                [plain]="true"
+                [ownProfiles]="true"
+              ></open-profiler-socials>
+            }
+          </div>
+          </div>
+          </div>
+        </header>
+      }
+
+      @if (openProfilerConfig.about; as about) {
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.ABOUT.id">
+          <open-profiler-section-title [title]="ui.sections.about" />
+          <p
+            class="hyphens-auto text-justify text-base leading-relaxed text-muted [&_strong]:font-medium [&_strong]:text-ink"
+            data-section-part
+            [innerHTML]="about"
+          ></p>
+        @if (openProfilerConfig.motto; as motto) {
+          <!-- The motto stands apart from the bio so it reads as a line to remember, not as a stray sentence. -->
+          <figure data-section-part class="mt-12 md:mt-16">
+            <blockquote
+              class="max-w-4xl text-3xl leading-tight font-medium tracking-tight text-balance text-ink md:text-5xl"
+            >
+              “{{ motto }}”
+            </blockquote>
+            <figcaption
+              class="mt-6 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-muted uppercase"
+            >
+              <span aria-hidden="true" class="h-px w-8 bg-muted/50"></span>
+              {{ ui.motto }}
+            </figcaption>
+          </figure>
+        }
+        </section>
+      }
+
+      @if (openProfilerConfig.education; as education) {
+        @if (education.length) {
+          <section openProfilerMotion="section" class="ed-section" [id]="sections.EDUCATION.id">
+            <open-profiler-section-title [title]="ui.sections.education" />
+            <open-profiler-experience [experiences]="education"></open-profiler-experience>
+          </section>
+        }
+      }
+
+      @if (openProfilerConfig.badges; as badges) {
+        @if ((badges | json) !== '{}') {
+          <section openProfilerMotion="section" class="ed-section" [id]="sections.SKILLS.id">
+            <open-profiler-section-title [title]="ui.sections.skills" />
+            <open-profiler-badges class="block" [list]="skills()"></open-profiler-badges>
+          </section>
+        }
+      }
+
+      @if (openProfilerConfig.experiences; as experiences) {
+        @if (experiences.length) {
+          <section class="ed-section" [id]="sections.EXPERIENCE.id">
+            <open-profiler-section-title [title]="ui.sections.experience" />
+            <open-profiler-experience [experiences]="experiences"></open-profiler-experience>
+          </section>
+        }
+      }
+
+      @if (openProfilerConfig.projects; as projects) {
+        @if (projects.length) {
+          <section openProfilerMotion="section" class="ed-section" [id]="sections.PROJECTS.id">
+            <open-profiler-section-title [title]="ui.sections.projects" />
+            <div
+              openProfilerMotion="projects"
+              class="grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              @for (project of projects; track project.name) {
+                <open-profiler-project-card [project]="project" />
+              }
+            </div>
+          </section>
+        }
+      }
+
+      @if (contributions(); as repos) {
+        @if (repos.length) {
+          <section openProfilerMotion="section" class="ed-section" [id]="sections.CONTRIBUTIONS.id">
+            <open-profiler-section-title [title]="ui.sections.contributions" />
+            <open-profiler-contributions [contributions]="repos" />
+          </section>
+        }
+      }
+
+      @if (githubStats(); as stats) {
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.ACTIVITY.id">
+          <open-profiler-section-title [title]="ui.sections.activity" />
+          <open-profiler-github-stats [stats]="stats" />
+        </section>
+      }
+
+      @if (openProfilerConfig.contact; as contact) {
+        <section openProfilerMotion="section" class="ed-section" [id]="sections.CONTACT.id">
+          <open-profiler-section-title [title]="ui.sections.contact" />
+          <open-profiler-contact [contact]="contact" />
+        </section>
+      }
+    </main>
+
+    <footer class="ed-container mt-24 pb-12 text-sm text-muted md:mt-28">
+      <p>
+        © {{ currentYear }} {{ openProfilerConfig.banner?.name }} · {{ ui.builtWith }}
+        <a
+          href="https://github.com/til0r/open-profiler"
+          class="ed-link"
+          target="_blank"
+          rel="noopener"
+          >open-profiler<span class="sr-only"> {{ ui.opensInNewTab }}</span></a
+        >
+      </p>
+    </footer>
+  </div>
+}

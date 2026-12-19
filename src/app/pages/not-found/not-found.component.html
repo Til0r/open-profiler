@@ -1,0 +1,23 @@
+<main class="ed-container flex min-h-dvh flex-col justify-center gap-6 py-16">
+  <p class="text-sm font-semibold tracking-[0.18em] text-accent">404</p>
+  <h1 class="max-w-3xl text-4xl font-medium tracking-tight text-balance md:text-6xl">
+    This page does not exist.
+  </h1>
+  <div class="flex max-w-xl flex-col gap-2 text-lg text-muted">
+    <p>
+      The link may be old or mistyped. The portfolio is one page, so everything is a click away.
+    </p>
+    <p lang="it">Pagina non trovata. Il link potrebbe essere vecchio o sbagliato.</p>
+  </div>
+  <nav aria-label="Where to go" class="mt-2 flex flex-wrap gap-3 border-t border-rule pt-6">
+    <a routerLink="/" class="ed-button group">
+      Back to the homepage
+      <span
+        aria-hidden="true"
+        class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+        >→</span
+      >
+    </a>
+    <a routerLink="/it/" lang="it" hreflang="it" class="ed-chip">Vai alla versione italiana</a>
+  </nav>
+</main>

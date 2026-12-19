@@ -4,6 +4,7 @@ import { DurationPipe } from '@open-profiler/pipes/duration.pipe';
 import { ExperienceModel } from '@open-profiler/models/experience.model';
 import { PortfolioMotionDirective } from '@open-profiler/directives/portfolio-motion.directive';
 import { BadgesComponent } from '../badges/badges.component';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 
 /**
  * Experience or education entries. At the top level they render as a vertical timeline; entries
@@ -18,6 +19,8 @@ import { BadgesComponent } from '../badges/badges.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
+  protected readonly ui = injectUiStrings();
+
   colorBadges = input<string>('');
   experiences = input<ExperienceModel[]>([]);
   nested = input(false);

@@ -23,7 +23,7 @@
           target="_blank"
           rel="noopener"
           class="underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
-          >{{ project().name }}</a
+          >{{ project().name }}<span class="sr-only"> {{ ui.opensInNewTab }}</span></a
         >
       } @else {
         {{ project().name }}
@@ -35,7 +35,7 @@
     </p>
 
     @if (stackLabel(); as stack) {
-      <p class="text-xs text-muted">Built with {{ stack }}</p>
+      <p class="text-xs text-muted">{{ ui.builtWith }} {{ stack }}</p>
     }
 
     @if (project().socials; as socials) {

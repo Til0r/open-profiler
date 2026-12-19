@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ContactConstant } from '@open-profiler/constants/contact.constant';
 import { ContactModel } from '@open-profiler/models/contact.model';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 
 /** Contact block: a short message, the email as a link, and a copy-to-clipboard button. */
 @Component({
@@ -19,6 +20,8 @@ import { ContactModel } from '@open-profiler/models/contact.model';
   templateUrl: './contact.component.html',
 })
 export class ContactComponent {
+  protected readonly ui = injectUiStrings();
+
   readonly contact = input.required<ContactModel>();
 
   protected readonly mailto = computed(() => `mailto:${this.contact().mail}`);

@@ -11,6 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { INavItem } from '@open-profiler/models/nav-item.model';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 import { IconComponent } from '../icon/icon.component';
 
 @Component({
@@ -47,6 +48,8 @@ import { IconComponent } from '../icon/icon.component';
   `,
 })
 export class NavComponent {
+  protected readonly ui = injectUiStrings();
+
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 

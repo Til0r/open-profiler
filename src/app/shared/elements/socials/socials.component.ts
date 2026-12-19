@@ -6,6 +6,7 @@ import { IconComponent } from '../icon/icon.component';
 import { IconModel } from '@open-profiler/models/icon.model';
 import { setLinkIcon } from '@open-profiler/utils/badges.util';
 import { socialLabel } from '@open-profiler/utils/social-label.util';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 
 @Component({
   standalone: true,
@@ -16,6 +17,8 @@ import { socialLabel } from '@open-profiler/utils/social-label.util';
   imports: [NgOptimizedImage, ImageErrorHandlerDirective, IconComponent],
 })
 export class SocialsComponent {
+  protected readonly ui = injectUiStrings();
+
   protected readonly icons = EIconName;
 
   color = input('3EA44F');

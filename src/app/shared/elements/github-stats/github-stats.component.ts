@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { GithubStatsConstant } from '@open-profiler/constants/github-stats.constant';
 import { IGithubStats } from '@open-profiler/models/github-stats.model';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 
 /** A headline number with its caption. */
 interface IFigure {
@@ -21,22 +22,15 @@ interface ITooltip {
   y: number;
 }
 
-const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
-const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
 /** Keeps the tooltip inside the grid: half its width, as a rough margin from either edge. */
 const TOOLTIP_EDGE_PX = 96;
 
 /**
  * GitHub activity: four headline numbers, the last twelve months as a calendar heatmap in the
  * primary color, and the main languages of the user's own repositories. Hovering a day enlarges
- * its cell and shows how many contributions it holds. It only draws data it is given (see
- * `scripts/github-stats.mjs`), so it never calls GitHub from the browser.
+ * its cell and shows how many contributions it holds. It only draws data it is given: the page
+ * prerenders the numbers of the last build (`scripts/github-stats.mjs`) and `GithubStatsService`
+ * swaps in fresh ones in the browser.
  */
 @Component({
   standalone: true,
@@ -46,6 +40,15 @@ const TOOLTIP_EDGE_PX = 96;
   templateUrl: './github-stats.component.html',
 })
 export class GithubStatsComponent {
+  protected readonly ui = injectUiStrings();
+  private readonly numbers = new Intl.NumberFormat(this.ui.intlLocale);
+  private readonly dates = new Intl.DateTimeFormat(this.ui.intlLocale, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
   readonly stats = input.required<IGithubStats>();
 
   protected readonly levelClasses = GithubStatsConstant.LEVEL_CLASSES;
@@ -55,11 +58,12 @@ export class GithubStatsComponent {
 
   protected readonly figures = computed<IFigure[]>(() => {
     const { contributions, repos, stars, since } = this.stats();
+    const text = this.ui.githubStats;
     return [
-      { value: NUMBER_FORMAT.format(contributions), label: 'Contributions, last 12 months' },
-      { value: NUMBER_FORMAT.format(repos), label: 'Public repositories' },
-      { value: NUMBER_FORMAT.format(stars), label: 'Stars received' },
-      { value: String(new Date().getFullYear() - since), label: `Years on GitHub, since ${since}` },
+      { value: this.numbers.format(contributions), label: text.contributionsLastYear },
+      { value: this.numbers.format(repos), label: text.publicRepositories },
+      { value: this.numbers.format(stars), label: text.starsReceived },
+      { value: String(new Date().getFullYear() - since), label: text.yearsOnGithub(since) },
     ];
   });
 
@@ -69,21 +73,21 @@ export class GithubStatsComponent {
       .weeks.flat()
       .map((day) => {
         if (!day) return null;
-        const date = DATE_FORMAT.format(new Date(`${day.date}T00:00:00Z`));
+        const date = this.dates.format(new Date(`${day.date}T00:00:00Z`));
+        const text = this.ui.githubStats;
         return {
           classes:
             GithubStatsConstant.LEVEL_CLASSES[day.level] ?? GithubStatsConstant.LEVEL_CLASSES[0],
           label:
             day.count === 0
-              ? `No contributions on ${date}`
-              : `${NUMBER_FORMAT.format(day.count)} contribution${day.count === 1 ? '' : 's'} on ${date}`,
+              ? text.noContributions(date)
+              : text.contributionsOn(this.numbers.format(day.count), day.count, date),
         };
       }),
   );
 
-  protected readonly summary = computed(
-    () =>
-      `${NUMBER_FORMAT.format(this.stats().contributions)} GitHub contributions in the last twelve months, shown as a calendar heatmap.`,
+  protected readonly summary = computed(() =>
+    this.ui.githubStats.summary(this.numbers.format(this.stats().contributions)),
   );
 
   /** Places the tooltip over the day under the pointer. */

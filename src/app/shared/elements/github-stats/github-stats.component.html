@@ -46,14 +46,14 @@
 
     <div class="flex items-center justify-between gap-4 text-xs text-muted">
       <a [href]="profileUrl()" target="_blank" rel="noopener" class="ed-link">
-        github.com/{{ stats().username }}
+        github.com/{{ stats().username }}<span class="sr-only"> {{ ui.opensInNewTab }}</span>
       </a>
       <span class="flex items-center gap-1.5" aria-hidden="true">
-        Less
+        {{ ui.githubStats.less }}
         @for (level of levelClasses; track $index) {
           <span class="size-3 rounded-[2px]" [class]="level"></span>
         }
-        More
+        {{ ui.githubStats.more }}
       </span>
     </div>
   </div>

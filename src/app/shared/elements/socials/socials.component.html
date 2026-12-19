@@ -4,7 +4,7 @@
       @if (social.redirect) {
         <li>
           <a [href]="social.redirect" target="_blank" [rel]="linkRel()" class="ed-chip group">
-            {{ social.label }}
+            {{ social.label }}<span class="sr-only"> {{ ui.opensInNewTab }}</span>
             <open-profiler-icon
               class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
               [name]="icons.ArrowUpRight"

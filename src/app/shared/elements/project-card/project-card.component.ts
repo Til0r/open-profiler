@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ImageErrorHandlerDirective } from '@open-profiler/directives/image-error-handler.directive';
 import { ProjectModel } from '@open-profiler/models/project.model';
+import { injectUiStrings } from '@open-profiler/utils/ui-strings.util';
 import { SocialsComponent } from '../socials/socials.component';
 
 /**
@@ -17,6 +18,8 @@ import { SocialsComponent } from '../socials/socials.component';
   templateUrl: './project-card.component.html',
 })
 export class ProjectCardComponent {
+  protected readonly ui = injectUiStrings();
+
   readonly project = input.required<ProjectModel>();
 
   /** The stack as one comma-separated string, or an empty string when none is given. */
