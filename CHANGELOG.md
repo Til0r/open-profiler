@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 1.6.1 (2026-12-21)
+
+### Bug Fixes
+
+* **seo:** Publish an ISO 8601 timestamp for `ProfilePage.dateModified` on both language versions and keep sitemap dates in `YYYY-MM-DD` format.
+
 ## 1.6.0 (2026-12-19)
 
 
