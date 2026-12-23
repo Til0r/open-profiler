@@ -1,13 +1,13 @@
 {
   "username": "Til0r",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "repos": [
     {
       "repo": "anonbeat1/overheard",
       "url": "https://github.com/anonbeat1/overheard",
       "avatar": "./assets/contributions/anonbeat1.jpg",
       "description": "Free, open-source meeting recorder for Mac. Bot-free calls, on-device transcription, Markdown notes for Obsidian, and MCP for Claude and Codex. A local Granola alternative.",
-      "stars": 10,
+      "stars": 11,
       "language": "Swift",
       "mergedPrs": 8,
       "prsUrl": "https://github.com/anonbeat1/overheard/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
@@ -40,7 +40,7 @@
       "url": "https://github.com/angular/angular",
       "avatar": "./assets/contributions/angular.png",
       "description": "Deliver web apps with confidence.",
-      "stars": 101625,
+      "stars": 101622,
       "language": "TypeScript",
       "mergedPrs": 1,
       "prsUrl": "https://github.com/angular/angular/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
@@ -51,7 +51,7 @@
       "url": "https://github.com/Gathin23/cleanyourtv",
       "avatar": "./assets/contributions/gathin23.jpg",
       "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
-      "stars": 65972,
+      "stars": 66204,
       "language": "Python",
       "mergedPrs": 1,
       "prsUrl": "https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
