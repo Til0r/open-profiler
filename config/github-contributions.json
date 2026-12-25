@@ -1,13 +1,13 @@
 {
   "username": "Til0r",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "repos": [
     {
       "repo": "anonbeat1/overheard",
       "url": "https://github.com/anonbeat1/overheard",
       "avatar": "./assets/contributions/anonbeat1.jpg",
       "description": "Free, open-source alternative to Granola for Mac. Records calls without a bot, transcribes on your Mac, keeps audio and Markdown in your own folders. MCP for Claude and Codex.",
-      "stars": 15,
+      "stars": 16,
       "language": "Swift",
       "mergedPrs": 8,
       "prsUrl": "https://github.com/anonbeat1/overheard/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
@@ -40,7 +40,7 @@
       "url": "https://github.com/angular/angular",
       "avatar": "./assets/contributions/angular.png",
       "description": "Deliver web apps with confidence.",
-      "stars": 101544,
+      "stars": 101581,
       "language": "TypeScript",
       "mergedPrs": 1,
       "prsUrl": "https://github.com/angular/angular/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
@@ -51,7 +51,7 @@
       "url": "https://github.com/Gathin23/cleanyourtv",
       "avatar": "./assets/contributions/gathin23.jpg",
       "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
-      "stars": 66406,
+      "stars": 66565,
       "language": "Python",
       "mergedPrs": 1,
       "prsUrl": "https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Apr%20is%3Amerged%20author%3ATil0r",
